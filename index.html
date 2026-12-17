@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#050A18">
+<meta name="description" content="Yesim Caglar — multidisciplinary creative in Hamburg: graphic design, modelling and art.">
+<title>Yesim Caglar — Portfolio</title>
+<link rel="icon" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* night-blue ground, frosted glass panels, aqua + glass-blue light; the work brings the colour */
+:root{color-scheme:dark;--bg:#050A18;--ink:#EAF6FB;--mute:#8FA7BD;--line:rgba(150,215,255,.13);--edge:rgba(255,255,255,.13);--glass:rgba(255,255,255,.055);--glass2:rgba(255,255,255,.1);--card:rgba(255,255,255,.05);--aqua:#5CE5D1;--sky:#7CC9FF;--jade:var(--aqua);--on:#03121A;--grad:linear-gradient(135deg,#5CE5D1 0%,#7CC9FF 100%);--noise:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .075 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");--d:'Archivo',system-ui,-apple-system,sans-serif;--h:'Caveat',cursive;--ease:cubic-bezier(.2,.7,.2,1);--spring:cubic-bezier(.34,1.56,.64,1)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:120px;background:var(--bg)}
+body{margin:0;background:transparent;color:var(--ink);font:16px/1.55 var(--d);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid var(--aqua);outline-offset:3px;border-radius:6px}
+::selection{background:rgba(92,229,209,.35)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.hand{font-family:var(--h);color:var(--aqua);font-weight:600}
+.orbs{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:radial-gradient(120% 70% at 50% -20%,#0D2350 0%,transparent 60%),var(--bg)}
+.orbs i{position:absolute;border-radius:50%;animation:drift 28s ease-in-out infinite alternate}
+.orbs i:nth-child(1){width:70vmax;height:70vmax;left:-28vmax;top:-12vmax;background:radial-gradient(circle,rgba(18,190,170,.30),transparent 62%)}
+.orbs i:nth-child(2){width:64vmax;height:64vmax;right:-26vmax;top:18vh;background:radial-gradient(circle,rgba(46,120,230,.30),transparent 62%);animation-duration:34s;animation-direction:alternate-reverse}
+.orbs i:nth-child(3){width:50vmax;height:50vmax;left:22vw;bottom:-30vmax;background:radial-gradient(circle,rgba(110,210,255,.18),transparent 62%);animation-duration:40s}
+@keyframes drift{to{transform:translate(6vw,8vh) scale(1.12)}}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease),transform .7s var(--ease)}.rv.in{opacity:1;transform:none}
+.bub{position:absolute;left:var(--x);top:var(--y);width:var(--s);height:var(--s);margin:calc(var(--s)/-2) 0 0 calc(var(--s)/-2);border-radius:50%;pointer-events:none;z-index:4;background:radial-gradient(circle,rgba(255,255,255,.42) 0,rgba(124,201,255,.28) 34%,rgba(92,229,209,.16) 54%,transparent 68%);box-shadow:inset 0 0 0 2px rgba(255,255,255,.26);animation:bub .8s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes bub{from{transform:scale(0);opacity:1}to{transform:scale(1);opacity:0}}
+.press{animation:squish .16s ease-out forwards}
+.boing{animation:jelly .75s linear}
+@keyframes squish{to{scale:.955 .94}}
+@keyframes jelly{0%{scale:.955 .94}28%{scale:1.045 .965}46%{scale:.982 1.025}62%{scale:1.012 .992}78%{scale:.996 1.005}100%{scale:1 1}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="orbs" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<style>
+.top{position:sticky;top:0;z-index:40;background:rgba(6,12,30,.5);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);border-bottom:1px solid transparent;transition:border-color .3s,background .3s}
+.top.sc{border-color:var(--line);background:rgba(6,12,30,.68)}
+.top .wrap{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:16px;height:68px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;letter-spacing:-.01em;font-variation-settings:"wdth" 108}
+.brand img{width:30px;height:30px;transition:transform .6s var(--spring);filter:drop-shadow(0 0 10px rgba(92,229,209,.35))}
+.brand:hover img{transform:rotate(-18deg) scale(1.08)}
+.tabs{position:relative;justify-self:center;display:flex;gap:2px;padding:4px;background:var(--glass);border:1px solid var(--edge);border-radius:999px;box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+.tabs button{position:relative;z-index:1;padding:9px 16px;min-height:40px;border-radius:999px;font-size:14px;font-weight:600;color:var(--mute);white-space:nowrap;transition:color .25s}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-selected=true]{color:var(--on)}
+.tabs .ind{position:absolute;top:4px;bottom:4px;left:0;width:0;background:var(--grad);border-radius:999px;box-shadow:0 8px 24px -8px rgba(92,229,209,.7),inset 0 1px 0 rgba(255,255,255,.55);transition:transform .55s var(--spring),width .45s var(--ease)}
+.cta{position:relative;overflow:hidden;justify-self:end;font-size:14px;font-weight:600;text-decoration:none;padding:10px 16px;border:1px solid rgba(92,229,209,.45);border-radius:999px;background:rgba(92,229,209,.08);transition:background .25s,color .25s,box-shadow .25s}
+.cta:hover{background:var(--grad);color:var(--on);box-shadow:0 8px 24px -8px rgba(92,229,209,.7)}
+@media(max-width:760px){.top .wrap{grid-template-columns:1fr auto;height:auto;padding-top:10px;padding-bottom:10px;row-gap:10px}.tabs{grid-column:1/-1;grid-row:2;justify-self:stretch}.tabs button{flex:1;padding:9px 6px;font-size:13.5px}}
+</style>
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="brand" href="#design" data-go="design"><img src="img/favicon.png" alt="" width="30" height="30"><span>Yesim Caglar</span></a>
+    <nav class="tabs" role="tablist" aria-label="Work">
+      <button role="tab" id="t-design" data-tab="design" aria-selected="true" aria-controls="p-design">Graphic Design</button>
+      <button role="tab" id="t-modelling" data-tab="modelling" aria-selected="false" aria-controls="p-modelling">Modelling</button>
+      <button role="tab" id="t-other" data-tab="other" aria-selected="false" aria-controls="p-other">Other</button>
+      <span class="ind" aria-hidden="true"></span>
+    </nav>
+    <a class="cta" href="#about">Say hi</a>
+  </div>
+</header>
+
+<style>
+.hero{padding:clamp(28px,6vw,72px) 0 clamp(36px,6vw,64px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,5vw,72px);align-items:end}
+.kick{margin:0 0 18px;font-size:15px;color:var(--mute)}
+.kick b{color:var(--ink);font-weight:600}
+h1{margin:0;font-size:clamp(58px,10vw,150px);line-height:.88;font-weight:850;letter-spacing:-.045em;font-variation-settings:"wdth" 106;text-shadow:0 0 60px rgba(124,201,255,.12)}
+h1 .nw{white-space:nowrap}
+h1 .l{display:inline-block;animation:rise .9s var(--ease) both;animation-delay:calc(var(--i)*45ms)}
+h1 .dot{color:var(--aqua);text-shadow:0 0 30px rgba(92,229,209,.8)}
+@keyframes rise{from{opacity:0;transform:translateY(.4em) rotate(4deg)}}
+.phil{margin:28px 0 0;max-width:36ch;font-size:clamp(18px,2vw,22px);line-height:1.45;font-variation-settings:"wdth" 100;color:#D5E6EF}
+.phil button{font-weight:700;color:var(--ink);border-bottom:2px solid var(--line);transition:border-color .3s,color .3s,text-shadow .3s;line-height:1.2}
+.phil button.on{color:var(--aqua);border-color:var(--aqua);text-shadow:0 0 18px rgba(92,229,209,.5)}
+.go{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px}
+.go button{position:relative;overflow:hidden;display:flex;align-items:center;gap:10px;padding:12px 16px;min-height:44px;border:1px solid var(--edge);border-radius:999px;font-size:14px;font-weight:600;background:var(--glass);box-shadow:inset 0 1px 0 rgba(255,255,255,.08);transition:border-color .25s,background .25s}
+.go button span{color:var(--mute);font-weight:500}
+.go button:hover{border-color:rgba(124,201,255,.45);background:var(--glass2)}
+.hfig{position:relative;margin:0;aspect-ratio:4/5;border-radius:30px;padding:0;background:linear-gradient(160deg,rgba(255,255,255,.12),rgba(255,255,255,.03));border:1px solid var(--edge);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 50px 90px -40px rgba(0,0,0,.85),0 0 80px -30px rgba(92,229,209,.35);transform:perspective(900px) rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg));transition:transform .6s var(--ease)}
+.hfig img{position:absolute;inset:9px;width:calc(100% - 18px);height:calc(100% - 18px);border-radius:22px;object-fit:cover;opacity:0;transform:scale(1.04);transition:opacity .9s var(--ease),transform 1.4s var(--ease)}
+.hfig img.on{opacity:1;transform:none}
+.hfig img.fit{object-fit:contain;padding:12%;background:#030712}
+.hfig::after{content:"";position:absolute;inset:9px;border-radius:22px;pointer-events:none;background:linear-gradient(135deg,rgba(255,255,255,.16),transparent 38%)}
+.hfig figcaption{position:absolute;left:20px;bottom:20px;z-index:2;padding:7px 12px;border-radius:999px;background:rgba(5,10,24,.5);border:1px solid var(--edge);color:#fff;font-size:12.5px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.hfig{aspect-ratio:1/1;order:-1;border-radius:26px}}
+</style>
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <p class="kick"><b>Multidisciplinary creative</b> · graphic design, modelling &amp; art · Hamburg</p>
+      <h1 aria-label="Yesim Caglar"><span class="l" style="--i:0">Y</span><span class="l" style="--i:1">e</span><span class="l" style="--i:2">s</span><span class="l" style="--i:3">i</span><span class="l" style="--i:4">m</span><br><span class="nw"><span class="l" style="--i:5">C</span><span class="l" style="--i:6">a</span><span class="l" style="--i:7">g</span><span class="l" style="--i:8">l</span><span class="l" style="--i:9">a</span><span class="l" style="--i:10">r</span><span class="l dot" style="--i:11">.</span></span></h1>
+      <p class="phil">Yesim means jade. In nature it appears as a <button data-w="0">lucky plant</button>, a <button data-w="1">serene stone</button> or a <button data-w="2" class="on">legendary dragon</button>. In my work, I try to blend all three.</p>
+      <div class="go">
+        <button data-go="design">Graphic Design <span id="cDesign"></span></button>
+        <button data-go="modelling">Modelling <span id="cModel"></span></button>
+        <button data-go="other">Other <span>art, AI &amp; sound</span></button>
+        <button data-pdf="0">Portfolio PDF <span>37 pages</span></button>
+      </div>
+    </div>
+    <figure class="hfig" id="hfig">
+      <img src="img/art-symphony.webp" alt="Painting of figures dancing around a ukulele in a green landscape">
+      <img src="img/lucido-form.webp" alt="Iridescent glass form from the Lucido product concept" class="fit">
+      <img src="img/hero-sofa-t.webp" alt="Yesim lying on a red sofa with a grey cat, yellow and orange wave backdrop" class="on" fetchpriority="high">
+      <figcaption id="hcap">Concept editorial · modelling</figcaption>
+    </figure>
+  </div>
+</section>
+
+<style>
+.panel{padding-top:8px;padding-bottom:clamp(56px,8vw,96px);animation:pin .6s var(--ease)}
+.panel[hidden]{display:none}
+@keyframes pin{from{opacity:0;transform:translateY(14px)}}
+.phead{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px 32px;padding:28px 0 26px;border-top:1px solid var(--line)}
+.phead h2{margin:0;font-size:clamp(32px,4.6vw,52px);line-height:1.02;letter-spacing:-.03em;font-weight:800;font-variation-settings:"wdth" 108}
+.phead p{margin:8px 0 0;color:var(--mute);max-width:52ch}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{position:relative;overflow:hidden;padding:9px 14px;min-height:40px;border-radius:999px;border:1px solid var(--edge);background:var(--glass);font-size:14px;font-weight:600;color:var(--mute);transition:color .2s,border-color .2s,background .2s}
+.chips button:hover{color:var(--ink);border-color:rgba(124,201,255,.45)}
+.chips button[aria-pressed=true]{background:var(--grad);color:var(--on);border-color:transparent;box-shadow:0 8px 22px -10px rgba(92,229,209,.8)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,268px),1fr));gap:clamp(16px,2.2vw,24px)}
+.card{position:relative;overflow:hidden;display:block;text-align:left;width:100%;padding:9px 9px 15px;border-radius:26px;background:var(--noise),linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.025));background-size:160px,auto;border:1px solid var(--edge);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 24px 50px -30px rgba(0,0,0,.8);transition:transform .55s var(--spring),border-color .35s,box-shadow .35s}
+.card:hover{transform:translateY(-5px);border-color:rgba(124,201,255,.38);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 30px 60px -30px rgba(0,0,0,.9),0 0 50px -18px rgba(92,229,209,.45)}
+.card::before,.tile::before{content:"";position:absolute;inset:0;z-index:3;border-radius:inherit;pointer-events:none;background:radial-gradient(240px circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,.16),rgba(124,201,255,.06) 40%,transparent 70%);opacity:0;transition:opacity .35s}
+.card:hover::before,.tile:hover::before{opacity:1}
+.card .im{position:relative;aspect-ratio:4/5;border-radius:18px;overflow:hidden;background:var(--cb,rgba(255,255,255,.04))}
+.card .im img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}
+.card .im img.fit{object-fit:contain;padding:14%}.card .im img.fit2{object-fit:contain;padding:7%}
+.card:hover .im img{transform:scale(1.05)}
+.card .im::after{content:"View project";position:absolute;right:10px;bottom:10px;padding:7px 12px;border-radius:999px;background:var(--grad);color:var(--on);font-size:12.5px;font-weight:700;opacity:0;transform:translateY(6px);transition:all .35s var(--ease)}
+.card:focus-visible .im::after{opacity:1;transform:none}
+.card h3{margin:13px 6px 2px;font-size:17px;line-height:1.25;font-weight:700;letter-spacing:-.01em}
+.card p{margin:0 6px;font-size:14px;color:var(--mute)}
+.card.out{display:none}
+</style>
+<main id="work">
+  <section class="panel wrap" id="p-design" role="tabpanel" aria-labelledby="t-design">
+    <div class="phead">
+      <div><h2>Graphic design</h2><p>Brand identities, product concepts, posters and cover art. Open a project for its logo, palette and details.</p></div>
+      <div class="chips" id="chips"></div>
+    </div>
+    <div class="grid" id="dgrid"></div>
+  </section>
+
+<style>
+.comp{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:start;margin-bottom:clamp(40px,6vw,72px)}
+.comp .ph{border-radius:28px;overflow:hidden;aspect-ratio:3/4;padding:9px;background:linear-gradient(160deg,rgba(255,255,255,.1),rgba(255,255,255,.03));border:1px solid var(--edge);box-shadow:0 40px 80px -40px rgba(0,0,0,.9)}
+.comp .ph img{width:100%;height:100%;object-fit:cover;border-radius:20px}
+.comp h3{margin:0;font-size:clamp(28px,3.4vw,40px);line-height:1.05;letter-spacing:-.025em;font-weight:800;font-variation-settings:"wdth" 108}
+.comp .sub{margin:8px 0 0;color:var(--mute)}
+.unit{display:inline-flex;margin:24px 0 10px;padding:3px;border-radius:999px;background:var(--glass);border:1px solid var(--edge)}
+.unit button{padding:6px 14px;min-height:34px;border-radius:999px;font-size:13px;font-weight:700;color:var(--mute)}
+.unit button[aria-pressed=true]{background:var(--grad);color:var(--on)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line)}
+.stats div{padding:14px 10px 14px 0;border-bottom:1px solid var(--line)}
+.stats dt{font-size:13px;color:var(--mute)}
+.stats dd{margin:2px 0 0;font-size:clamp(18px,2vw,22px);font-weight:700;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.tagrow{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0 0}
+.tagrow span{padding:6px 11px;border-radius:999px;background:var(--glass);border:1px solid var(--edge);font-size:13px;font-weight:600}
+.meta2{display:flex;flex-wrap:wrap;gap:6px 28px;margin:18px 0 0;font-size:14px}
+.meta2 b{display:block;font-size:13px;color:var(--mute);font-weight:500}
+.meta2 a{color:var(--aqua)}
+.digi{display:flex;gap:8px;margin-top:22px}
+.digi button{position:relative;flex:1;aspect-ratio:3/4;border-radius:16px;overflow:hidden;background:var(--glass);border:1px solid var(--edge)}
+.digi img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.digi button:hover img{transform:scale(1.06)}
+.chap{padding:26px 0 30px;border-top:1px solid var(--line)}
+.chap .hd{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;margin-bottom:16px}
+.chap .n{font-size:13px;font-weight:700;color:var(--aqua);font-variant-numeric:tabular-nums}
+.chap h4{margin:0;font-size:clamp(22px,2.6vw,30px);line-height:1.1;letter-spacing:-.02em;font-weight:800;font-variation-settings:"wdth" 106}
+.chap .hand{font-size:22px;line-height:1}
+.chap .mt{flex-basis:100%;margin:0;font-size:14px;color:var(--mute)}
+.chap .nav{margin-left:auto;display:flex;gap:6px}
+.chap .nav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--edge);background:var(--glass);font-size:18px;transition:background .2s,color .2s,border-color .2s}
+.chap .nav button:hover{background:var(--grad);color:var(--on);border-color:transparent}
+.strip{display:flex;gap:12px;margin-right:calc((100% - 100vw)/2);padding-right:clamp(16px,4vw,40px);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:6px;cursor:grab}
+.strip::-webkit-scrollbar{display:none}
+.strip button{position:relative;flex:none;height:clamp(240px,34vw,420px);scroll-snap-align:start;border-radius:20px;overflow:hidden;background:var(--glass);border:1px solid var(--edge)}
+.strip img{height:100%;width:auto;object-fit:cover;transition:transform .8s var(--ease)}
+.strip button:hover img{transform:scale(1.035)}
+@media(max-width:760px){.comp{grid-template-columns:1fr}.comp .ph{aspect-ratio:4/4.6}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.chap .nav{display:none}}
+</style>
+  <section class="panel wrap" id="p-modelling" role="tabpanel" aria-labelledby="t-modelling" hidden>
+    <div class="phead">
+      <div><h2>Modelling</h2><p>Soft lace in Berlin courtyards, leopard print on the Galata Bridge, barefoot in the tide — and every shape in between.</p></div>
+    </div>
+    <div class="comp rv">
+      <div class="ph"><img src="img/m001-001-t.webp" alt="Full-length digital of Yesim in a white lace dress" loading="lazy"></div>
+      <div>
+        <h3>Yesim Caglar</h3>
+        <p class="sub">Model · Hamburg · open to editorial, campaign, lookbook and movement-based work</p>
+        <div class="unit" role="group" aria-label="Units"><button aria-pressed="true" data-u="cm">cm</button><button aria-pressed="false" data-u="in">ft / in</button></div>
+        <dl class="stats" id="stats"></dl>
+        <div class="tagrow"><span>Editorial</span><span>Campaign</span><span>Movement</span><span>Film</span><span>Character</span></div>
+        <div class="meta2"><div><b>Clients</b>Colocynth · Gali Gali</div><div><b>Booking</b><a href="#about">yesimcaglar22@hotmail.com</a></div></div>
+        <div class="digi" id="digi"></div>
+      </div>
+    </div>
+    <div id="chaps"></div>
+  </section>
+
+<style>
+.osec{margin-bottom:clamp(40px,6vw,64px)}
+.osec>h3{margin:0 0 18px;font-size:20px;font-weight:700;letter-spacing:-.01em;display:flex;align-items:baseline;gap:12px}
+.osec>h3 span{font-size:14px;font-weight:500;color:var(--mute)}
+.mason{columns:3 260px;column-gap:clamp(14px,2vw,20px)}
+.tile{position:relative;overflow:hidden;display:block;width:100%;text-align:left;break-inside:avoid;margin:0 0 clamp(14px,2vw,20px);padding:8px 8px 14px;border-radius:24px;background:var(--noise),linear-gradient(160deg,rgba(255,255,255,.085),rgba(255,255,255,.02));background-size:160px,auto;border:1px solid var(--edge);box-shadow:inset 0 1px 0 rgba(255,255,255,.1);transition:transform .55s var(--spring),border-color .35s,box-shadow .35s}
+.tile:hover{transform:translateY(-4px);border-color:rgba(124,201,255,.35);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 0 44px -18px rgba(92,229,209,.45)}
+.tile .im{border-radius:17px;overflow:hidden;background:var(--glass)}
+.tile img{width:100%;height:auto;transition:transform .9s var(--ease)}
+.tile:hover img{transform:scale(1.04)}
+.tile h4{margin:11px 6px 2px;font-size:16px;font-weight:700}
+.tile p{margin:0 6px;font-size:14px;color:var(--mute);line-height:1.45}
+.list{display:grid;gap:8px}
+.list a,.list div.row{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,2fr) auto;gap:6px 24px;align-items:baseline;padding:18px 20px;border-radius:20px;background:var(--glass);border:1px solid var(--edge);text-decoration:none;transition:border-color .3s,background .3s,transform .5s var(--spring)}
+.list a:hover{border-color:rgba(124,201,255,.38);background:var(--glass2);transform:translateX(4px)}
+.list b{font-size:17px;font-weight:700}
+.list span{color:var(--mute);font-size:15px}
+.list i{font-style:normal;font-size:13px;font-weight:700;color:var(--aqua);white-space:nowrap}
+@media(max-width:640px){.list a,.list div.row{grid-template-columns:1fr auto}.list span{grid-column:1/-1;grid-row:2}}
+</style>
+  <section class="panel wrap" id="p-other" role="tabpanel" aria-labelledby="t-other" hidden>
+    <div class="phead">
+      <div><h2>Other</h2><p>Paintings, AI-assisted photography, sound and community — the "what if?" side of my practice.</p></div>
+    </div>
+    <div class="osec"><h3>Paintings &amp; illustration <span>tap to enlarge</span></h3><div class="mason" id="oArt"></div></div>
+    <div class="osec"><h3>AI × photography</h3><div class="mason" id="oAi"></div></div>
+    <div class="osec"><h3>Sound, community &amp; more</h3><div class="list" id="oList"></div></div>
+  </section>
+</main>
+
+<style>
+.pdfband{padding:clamp(44px,7vw,84px) 0;border-top:1px solid var(--line)}
+.pdfband .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
+.pdfcov{position:relative;display:block;width:100%;padding:9px;border-radius:28px;overflow:hidden;background:linear-gradient(160deg,rgba(255,255,255,.12),rgba(255,255,255,.03));border:1px solid var(--edge);box-shadow:0 40px 80px -40px rgba(0,0,0,.9),0 0 70px -30px rgba(124,201,255,.45);transform:rotate(-1.6deg);transition:transform .6s var(--spring)}
+.pdfcov:hover{transform:rotate(0) scale(1.015)}
+.pdfcov img{width:100%;border-radius:20px}
+.pdfcov span{position:absolute;right:22px;bottom:22px;padding:7px 12px;border-radius:999px;background:rgba(5,10,24,.55);border:1px solid var(--edge);color:#fff;font-size:12.5px;font-weight:600;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.pdfband .cat{margin:0 0 12px;font-size:14px;font-weight:600;color:var(--aqua)}
+.pdfband h2{margin:0;font-size:clamp(32px,4.6vw,52px);line-height:1.02;letter-spacing:-.03em;font-weight:800;font-variation-settings:"wdth" 108}
+.pdfband p.t{margin:16px 0 26px;color:var(--mute);max-width:42ch;font-size:17px}
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:12px;padding:14px 22px;min-height:48px;border-radius:999px;background:var(--grad);color:var(--on);font-size:15px;font-weight:700;box-shadow:0 12px 30px -12px rgba(92,229,209,.8),inset 0 1px 0 rgba(255,255,255,.55);transition:gap .3s var(--ease),box-shadow .3s}
+.btn:hover{gap:18px;box-shadow:0 16px 40px -12px rgba(92,229,209,.95),inset 0 1px 0 rgba(255,255,255,.6)}
+@media(max-width:760px){.pdfband .wrap{grid-template-columns:1fr}}
+</style>
+<section class="pdfband" id="portfolio-pdf">
+  <div class="wrap">
+    <button class="pdfcov rv" data-pdf="0" aria-label="Open the full portfolio PDF"><img src="img/pf/p01.webp" width="1800" height="1350" alt="Portfolio cover: Multidisciplinary Creator, Experience Designer" loading="lazy"><span>37 pages</span></button>
+    <div>
+      <p class="cat">Portfolio PDF · 37 pages</p>
+      <h2>The full portfolio, page by page.</h2>
+      <p class="t">Every project in its original, hand-made layout. Flip through it right here.</p>
+      <button class="btn" data-pdf="0">Open portfolio <span aria-hidden="true">→</span></button>
+    </div>
+  </div>
+</section>
+
+<style>
+#about{padding:clamp(28px,5vw,64px) 0 clamp(40px,6vw,80px)}
+#about .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px)}
+#about .wrap::before{content:"";position:absolute;inset:0 clamp(16px,4vw,40px);z-index:-1;border-radius:34px;background:var(--noise),linear-gradient(150deg,rgba(92,229,209,.13),rgba(124,201,255,.05) 45%,rgba(255,255,255,.03));background-size:160px,auto;border:1px solid var(--edge);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 40px 90px -50px rgba(0,0,0,.9)}
+#about .wrap>div{padding:clamp(26px,4vw,56px) clamp(10px,3vw,40px)}
+#about h2{margin:0;font-size:clamp(36px,5.4vw,64px);line-height:1;letter-spacing:-.035em;font-weight:850;font-variation-settings:"wdth" 110}
+#about h2 .hand{display:block;margin-top:10px;font-size:clamp(26px,3vw,36px);letter-spacing:0;color:var(--aqua);font-weight:600}
+#about .lead{margin:26px 0 0;font-size:18px;line-height:1.55;max-width:46ch;color:#CFE2EC}
+.contact{display:grid;gap:8px;margin-top:30px}
+.contact a,.contact button{position:relative;overflow:hidden;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:15px 18px;border-radius:18px;background:var(--glass);border:1px solid var(--edge);text-decoration:none;font-size:17px;font-weight:600;text-align:left;width:100%;transition:border-color .3s,background .3s,transform .5s var(--spring)}
+.contact a:hover,.contact button:hover{border-color:rgba(124,201,255,.4);background:var(--glass2);transform:translateX(4px)}
+.contact small{font-size:13px;font-weight:600;color:var(--aqua)}
+.cv h3{margin:0 0 6px;font-size:13px;font-weight:600;color:var(--aqua)}
+.cv ul{list-style:none;margin:0 0 26px;padding:0}
+.cv li{display:grid;grid-template-columns:6.6em minmax(0,1fr);gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
+.cv li span{color:var(--mute);font-variant-numeric:tabular-nums}
+.cv li em{font-style:normal;color:var(--mute)}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 26px}
+.pills span{padding:6px 11px;border-radius:999px;background:var(--glass);border:1px solid var(--edge);font-size:13px;font-weight:600}
+@media(max-width:820px){#about .wrap{grid-template-columns:1fr;gap:0}#about .wrap>div+div{padding-top:0}}
+footer{padding:22px 0 30px;font-size:13px;color:var(--mute)}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+</style>
+<section id="about">
+  <div class="wrap">
+    <div>
+      <h2>Let's make something lovely &amp; a little strange.<span class="hand">bring your dream project — I'll bring the surreal</span></h2>
+      <p class="lead">I'm a Hamburg-based creative studying Digital Media &amp; Marketing. I believe the world is a playground for the curious: I'm drawn to the "what if?" of every project, and for me creativity is the joy of discovery, not a final destination. I design brands, bend reality with paint and AI, and step in front of the lens too.</p>
+      <div class="contact">
+        <button id="mail" data-mail="yesimcaglar22@hotmail.com"><span>yesimcaglar22@hotmail.com</span><small id="mailHint">Copy email</small></button>
+        <button data-pdf="0"><span>Full portfolio</span><small>PDF · 37 pages</small></button>
+        <a href="https://www.instagram.com/jjadethedragon" target="_blank" rel="noopener"><span>@jjadethedragon</span><small>Instagram ↗</small></a>
+        <a href="https://www.instagram.com/yulungart" target="_blank" rel="noopener"><span>@yulungart</span><small>Art on Instagram ↗</small></a>
+        <a href="https://www.linkedin.com/in/ye%C5%9Fim-%C3%A7a%C4%9Flar-004582351" target="_blank" rel="noopener"><span>LinkedIn</span><small>Profile ↗</small></a>
+      </div>
+    </div>
+    <div class="cv">
+      <h3>Experience</h3>
+      <ul>
+        <li><span>Aug 2026 —</span><div>Graphic Designer <em>· EVP Group</em></div></li>
+        <li><span>2026 —</span><div>Digital Artist <em>· Evoke Beyond Visible</em></div></li>
+        <li><span>2026 —</span><div>Creative &amp; Brand Designer <em>· Solidarity in Motion</em></div></li>
+        <li><span>2025–26</span><div>Creator &amp; Producer <em>· Her Kimse podcast</em></div></li>
+        <li><span>2024 —</span><div>Graphic Designer <em>· Freelance</em></div></li>
+        <li><span>2024 —</span><div>Founder &amp; Curator <em>· Yu Lung Art</em></div></li>
+      </ul>
+      <h3>Education</h3>
+      <ul>
+        <li><span>2024 —</span><div>B.Sc. Digital Media &amp; Marketing <em>· University of Europe for Applied Sciences, Hamburg</em></div></li>
+        <li><span>2023–24</span><div>Graphic Design <em>· Berlin School of Business and Innovation, Hamburg</em></div></li>
+        <li><span>2020–23</span><div>Interior Design <em>· Fenerbahçe University, Istanbul</em></div></li>
+      </ul>
+      <h3>Tools</h3>
+      <div class="pills"><span>Illustrator</span><span>Photoshop</span><span>InDesign</span><span>Procreate</span><span>Canva</span><span>CapCut</span></div>
+      <h3>Languages</h3>
+      <div class="pills"><span>Turkish · native</span><span>English · C1</span><span>German · A2</span></div>
+    </div>
+  </div>
+</section>
+<footer><div class="wrap"><span>© 2026 Yesim Caglar</span><span>Lucky plant · serene stone · legendary dragon</span></div></footer>
+
+<style>
+.sheet{position:fixed;inset:0;z-index:60;overflow-y:auto;overscroll-behavior:contain;background:radial-gradient(90% 60% at 100% -10%,rgba(46,120,230,.28),transparent 60%),radial-gradient(80% 60% at -10% 20%,rgba(18,190,170,.22),transparent 60%),#050A18;animation:shin .55s var(--spring)}
+.sheet[hidden]{display:none}.sheet:focus{outline:none}
+@keyframes shin{from{opacity:0;transform:translateY(40px) scale(.985)}}
+.sbar{position:sticky;top:0;z-index:5;background:rgba(6,12,30,.55);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);border-bottom:1px solid var(--line)}
+.sbar .wrap{display:flex;align-items:center;gap:8px;height:62px}
+.sbar .x{display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px;min-height:44px;padding-right:8px}
+.sbar .x i{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--glass);border:1px solid var(--edge);font-style:normal;font-size:18px}
+.sbar .ct{margin-left:auto;font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
+.sbar .pn{width:44px;height:44px;border-radius:50%;border:1px solid var(--edge);background:var(--glass);font-size:18px;transition:background .2s,color .2s}
+.sbar .pn:hover{background:var(--grad);color:var(--on);border-color:transparent}
+.shero{margin:clamp(18px,3vw,32px) 0 0;border-radius:30px;overflow:hidden;background:var(--hb,var(--glass));border:1px solid var(--edge);box-shadow:0 40px 90px -50px rgba(0,0,0,.9);display:grid;place-items:center;padding:var(--hp,0)}
+.shero img{width:auto;max-height:70vh;object-fit:contain}
+.stitle{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(18px,4vw,64px);padding:clamp(26px,4vw,44px) 0;border-bottom:1px solid var(--line)}
+.stitle h2{margin:0;font-size:clamp(34px,5vw,58px);line-height:1;letter-spacing:-.035em;font-weight:850;font-variation-settings:"wdth" 110}
+.stitle .cat{margin:0 0 12px;font-size:14px;font-weight:600;color:var(--aqua)}
+.stitle .sum{margin:18px 0 0;font-size:18px;line-height:1.55;max-width:50ch;color:#D5E6EF}
+.smeta{display:grid;gap:0;align-content:start;border-top:1px solid var(--line)}
+.smeta div{display:grid;grid-template-columns:7em minmax(0,1fr);gap:10px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+.smeta dt{color:var(--mute)}
+.smeta dd{margin:0;font-weight:600}
+.smeta a{color:var(--aqua);font-weight:700}
+.kit{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1.2fr);gap:12px;padding:clamp(24px,4vw,40px) 0}
+.kit>div{position:relative;border-radius:24px;padding:16px;display:flex;flex-direction:column;gap:12px;min-height:230px;background:var(--noise),linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.02));background-size:160px,auto;border:1px solid var(--edge);box-shadow:inset 0 1px 0 rgba(255,255,255,.1)}
+.kit h5{margin:0;font-size:13px;font-weight:600;color:var(--mute)}
+.klogo{flex:1;display:grid;place-items:center;border-radius:16px;padding:18px}
+.klogo img{max-height:150px;width:auto;object-fit:contain}
+.browser{border-radius:14px;background:rgba(3,7,18,.55);overflow:hidden;border:1px solid var(--edge)}
+.browser .bt{display:flex;align-items:end;gap:6px;padding:8px 8px 0;background:rgba(255,255,255,.06)}
+.browser .dots{display:flex;gap:5px;padding:0 6px 10px}
+.browser .dots i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.22)}
+.browser .tb{display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:10px 10px 0 0;background:rgba(5,10,24,.95);font-size:12.5px;font-weight:600;max-width:78%;white-space:nowrap;overflow:hidden}
+.browser .tb span{overflow:hidden;text-overflow:ellipsis}
+.browser .url{padding:9px 12px;font-size:12px;color:var(--mute)}
+.fv{flex:none;display:grid;place-items:center;width:16px;height:16px;border-radius:4px;overflow:hidden;font-size:11px;font-weight:900;line-height:1}
+.fv img{width:100%;height:100%;object-fit:contain}
+.fv.ring{border-radius:50%;background:conic-gradient(from 120deg,#13C0C4,#C8CCCC,#AF9A85,#6CD5E7,#13C0C4);-webkit-mask:radial-gradient(circle,transparent 42%,#000 44%);mask:radial-gradient(circle,transparent 42%,#000 44%)}
+.favs{display:flex;align-items:end;gap:14px;margin-top:auto}
+.favs .fv{border-radius:14px;width:64px;height:64px;font-size:40px;box-shadow:0 10px 24px -12px rgba(0,0,0,.8)}
+.favs .fv.s32{width:32px;height:32px;border-radius:8px;font-size:20px}
+.favs .fv.ring{border-radius:50%}
+.favs small{font-size:12px;color:var(--mute)}
+.pal{display:grid;gap:6px}
+.sw{position:relative;display:grid;grid-template-columns:34px minmax(0,1fr) auto;align-items:center;gap:10px;padding:6px;border-radius:12px;text-align:left;transition:background .2s}
+.sw:hover{background:var(--glass2)}
+.sw i{width:34px;height:34px;border-radius:10px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2),0 6px 14px -8px rgba(0,0,0,.8)}
+.sw b{font-size:14px;font-weight:600}
+.sw span{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
+.palbar{display:flex;height:10px;border-radius:99px;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(255,255,255,.15)}
+.palbar i{flex:1}
+.gal{columns:2 320px;column-gap:12px;padding-bottom:clamp(30px,5vw,56px)}
+.gal button{position:relative;display:block;width:100%;margin:0 0 12px;break-inside:avoid;border-radius:20px;overflow:hidden;background:var(--glass);border:1px solid var(--edge)}
+.gal img{width:100%;height:auto;transition:transform .8s var(--ease)}
+.gal button:hover img{transform:scale(1.03)}
+.stk{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:clamp(10px,2vw,22px);padding:24px;margin-bottom:12px;border-radius:26px;background:#F2EDD0;box-shadow:inset 0 1px 0 rgba(255,255,255,.6)}
+.stk button{transform:rotate(var(--r));transition:transform .5s cubic-bezier(.3,1.7,.5,1);filter:drop-shadow(0 6px 10px rgba(0,0,0,.18))}
+.stk button:hover{transform:rotate(calc(var(--r)*-1.6)) scale(1.1)}
+.snext{display:flex;justify-content:space-between;gap:12px;padding:26px 0 48px;border-top:1px solid var(--line)}
+.snext button{text-align:left;font-size:14px;color:var(--mute)}
+.snext button b{display:block;font-size:clamp(18px,2.4vw,24px);color:var(--ink);font-weight:800;letter-spacing:-.02em}
+.snext button:hover b{color:var(--aqua)}
+.snext button:last-child{text-align:right}
+@media(max-width:900px){.kit{grid-template-columns:1fr 1fr}.kit>div:last-child{grid-column:1/-1}}
+@media(max-width:640px){.stitle{grid-template-columns:1fr}.kit{grid-template-columns:1fr}.shero img{max-height:52vh}}
+</style>
+<div class="sheet" id="sheet" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="sTitle" hidden>
+  <div class="sbar"><div class="wrap">
+    <button class="x" id="sClose"><i aria-hidden="true">×</i>Back to work</button>
+    <span class="ct" id="sCount"></span>
+    <button class="pn" id="sPrev" aria-label="Previous project">←</button>
+    <button class="pn" id="sNext" aria-label="Next project">→</button>
+  </div></div>
+  <div class="wrap" id="sBody"></div>
+</div>
+
+<style>
+.lb{position:fixed;inset:0;z-index:80;background:rgba(3,7,18,.9);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);display:grid;grid-template-columns:64px minmax(0,1fr) 64px;align-items:center;color:#fff;animation:fade .3s}
+.lb[hidden]{display:none}
+@keyframes fade{from{opacity:0}}
+.lb figure{grid-column:2;margin:0;display:grid;justify-items:center;gap:12px;padding:56px 0 24px;height:100dvh;grid-template-rows:minmax(0,1fr) auto;touch-action:pan-y}
+.lb img{align-self:center;max-width:100%;max-height:100%;object-fit:contain;border-radius:14px;box-shadow:0 30px 80px -30px #000;animation:pop .45s var(--spring)}
+@keyframes pop{from{opacity:0;transform:scale(.94)}}
+.lb figcaption{max-width:60ch;text-align:center;font-size:14px;line-height:1.5;color:#B8CCDA;padding:0 12px}
+.lb figcaption b{color:#fff;display:block;font-size:15px}
+.lb .b{width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.08);border:1px solid var(--edge);font-size:22px;justify-self:center;color:#fff;transition:background .2s}
+.lb .b:hover{background:rgba(92,229,209,.25)}
+.lb .x{position:absolute;top:10px;right:10px}
+.lb .n{position:absolute;top:22px;left:20px;font-size:13px;color:#9FB4C6;font-variant-numeric:tabular-nums}
+@media(max-width:640px){.lb{grid-template-columns:0 minmax(0,1fr) 0}.lb .lbp,.lb .lbn{position:absolute;bottom:18px}.lb .lbp{left:calc(50% - 60px)}.lb .lbn{right:calc(50% - 60px)}.lb figure{padding-bottom:84px}}
+.toast{position:fixed;left:50%;bottom:24px;z-index:90;transform:translate(-50%,20px);opacity:0;padding:11px 18px;border-radius:999px;background:var(--grad);color:var(--on);font-size:14px;font-weight:700;box-shadow:0 14px 34px -12px rgba(92,229,209,.8);pointer-events:none;transition:all .45s var(--spring)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.cur{--x:-200px;--y:-200px;position:fixed;left:0;top:0;z-index:70;pointer-events:none;width:88px;height:88px;margin:-44px 0 0 -44px;border-radius:50%;background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.7),rgba(255,255,255,.12) 26%,rgba(124,201,255,.28) 58%,rgba(92,229,209,.42) 100%);border:1px solid rgba(255,255,255,.45);box-shadow:inset 0 -8px 18px rgba(92,229,209,.35),0 10px 30px -10px rgba(92,229,209,.6);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);color:#03121A;display:grid;place-items:center;font-size:13px;font-weight:800;transform:translate(var(--x),var(--y)) scale(0);transition:transform .35s var(--spring)}
+.cur.on{transform:translate(var(--x),var(--y)) scale(1)}
+@media (hover:none),(pointer:coarse){.cur{display:none}}
+</style>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image viewer" hidden>
+  <span class="n" id="lbN"></span>
+  <button class="b x" id="lbX" aria-label="Close">×</button>
+  <button class="b lbp" id="lbP" aria-label="Previous image">‹</button>
+  <figure id="lbF"><img id="lbI" alt=""><figcaption id="lbC"></figcaption></figure>
+  <button class="b lbn" id="lbNx" aria-label="Next image">›</button>
+</div>
+<style>
+.pv{position:fixed;inset:0;z-index:85;background:radial-gradient(80% 60% at 50% -10%,rgba(46,120,230,.25),transparent 60%),rgba(3,7,18,.97);color:#fff;display:grid;grid-template-rows:auto minmax(0,1fr) auto;animation:fade .3s}
+.pv[hidden]{display:none}
+.pvbar{display:flex;align-items:center;gap:14px;padding:10px clamp(12px,3vw,24px)}
+.pvbar b{font-size:15px}
+.pvbar span{color:#9FB4C6;font-size:13px;font-variant-numeric:tabular-nums}
+.pvbar .b{margin-left:auto}
+.pvdeck{display:flex;height:100%;min-height:0;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior:contain}
+.pvdeck::-webkit-scrollbar{display:none}
+.pvp{flex:0 0 100%;min-width:0;height:100%;scroll-snap-align:center;display:flex;align-items:center;justify-content:center;padding:6px clamp(10px,3vw,48px)}
+.pvp img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;border-radius:12px;background:#0B1326;box-shadow:0 30px 80px -30px #000}
+.pvctl{display:flex;align-items:center;gap:14px;padding:12px clamp(12px,3vw,24px) calc(12px + env(safe-area-inset-bottom))}
+.pvctl input{flex:1;accent-color:#5CE5D1;height:44px}
+.pv .b{width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.08);border:1px solid var(--edge);font-size:22px;color:#fff;flex:none}
+.pv .b:hover{background:rgba(92,229,209,.25)}
+</style>
+<div class="pv" id="pv" role="dialog" aria-modal="true" aria-label="Portfolio PDF" tabindex="-1" hidden>
+  <div class="pvbar"><b>Portfolio</b><span id="pvN">1 / 37</span><button class="b" id="pvX" aria-label="Close">×</button></div>
+  <div class="pvdeck" id="pvDeck"></div>
+  <div class="pvctl"><button class="b" id="pvP" aria-label="Previous page">‹</button><input type="range" id="pvR" min="1" max="37" value="1" aria-label="Page"><button class="b" id="pvNx" aria-label="Next page">›</button></div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="cur" id="cur" aria-hidden="true">View</div>
+
+<script>
+{
+const DIMS={"m018-050":[1066,1600],"m004-019":[853,1280],"turko-2":[1228,1226],"art-becoming":[1108,1110],"sticker-st2":[604,604],"lucido-blob":[1721,1582],"m036-088":[1200,1600],"m031-079":[1066,1600],"m004-017":[1030,1564],"art-circus":[1092,1092],"pathly-booth":[1018,1510],"m025-067":[853,1280],"ai-portrait2":[974,1350],"cigdem-vinyl":[1136,752],"wax-share":[1020,1280],"hack-2":[556,992],"mindful-1":[810,990],"m036-087":[1158,1600],"pathly-social":[1936,1188],"seed-app":[2400,2400],"ai-portrait1":[970,1340],"m006-025":[1180,1574],"m006-024":[1656,1092],"seed-people":[2287,1950],"m015-041":[1600,1066],"art-altonale":[1232,1636],"sticker-st6":[604,604],"m036-089":[928,1120],"m004-016":[1066,1600],"lucido-form":[1116,1119],"m027-070":[855,1280],"m004-020":[1066,1600],"m001-001":[1066,1600],"pathly-proto":[1732,1228],"mark-colour":[902,1080],"hinterhof-wide":[1011,730],"m024-062":[1066,1600],"m015-042":[1066,1600],"seed-mascot":[990,1200],"niva-logo":[830,788],"hero-sofa":[800,1214],"sticker-flow":[658,658],"pathly-lamp":[1508,1132],"lucido-ano":[1480,1536],"art-dj":[1028,720],"m033-082":[1195,896],"m019-051":[1066,1600],"m024-061":[1066,1600],"art-cube":[1098,1096],"m024-063":[1066,1600],"m012-038":[1824,1856],"m034-083":[1168,1600],"m003-010":[1380,1036],"herkimse-wrapped":[632,1126],"art-belonging":[1044,1040],"lucido-station":[1375,768],"lucido-principles":[2400,1350],"m028-072":[1066,1600],"sim-logo":[2400,2361],"seed-pack":[1589,2400],"m013-039":[1600,1019],"m018-048":[1066,1600],"m022-058":[1030,1564],"lucido-cards":[1367,768],"concept-collage":[1518,1179],"lucido-cover":[2400,1350],"m007-026":[1656,1092],"terras-1":[1202,1668],"m019-052":[1066,1600],"mindful-2":[720,780],"m009-032":[1600,1067],"mix-mascot":[720,820],"sim-banner":[1199,2400],"m016-044":[1066,1600],"m022-059":[1600,1201],"gali-stickers":[1600,1450],"m012-036":[1600,814],"m008-030":[1600,1066],"terras-2":[1104,1546],"m025-065":[1066,1600],"pathly-vr":[1302,723],"m031-076":[1066,1600],"m034-085":[1108,1600],"m019-054":[1066,1600],"art-progress":[1128,1122],"m037-090":[1200,1600],"m033-081":[1193,896],"m004-015":[1066,1600],"mark-natural":[550,1154],"ai-field":[962,1310],"m030-074":[1600,1066],"m004-021":[1195,896],"m025-064":[1066,1600],"m007-027":[1656,1094],"m001-003":[768,1024],"m008-029":[960,1440],"m016-046":[1066,1600],"sim-insta":[1288,1256],"m018-049":[1066,1600],"m034-084":[1080,1350],"pathly-app":[1195,896],"m009-033":[1280,1600],"m027-069":[1600,1066],"art-overwhelm":[1044,1040],"m004-018":[1066,1600],"hack-4":[540,966],"pathly-cover":[2400,1351],"sticker-st1":[622,622],"seed-board":[2400,1697],"m030-075":[1066,1600],"ai-place":[1332,1330],"art-shell":[1114,1110],"cigdem-cover":[1170,1172],"gali-logos":[750,730],"m004-022":[1287,1600],"m011-035":[1600,791],"art-frequency":[2400,1342],"sticker-st4":[626,626],"mindful-stickers":[1175,490],"m037-091":[768,1024],"m031-078":[1066,1600],"m019-053":[1066,1600],"art-objects":[1300,835],"m021-056":[1600,1201],"wax-art":[1276,1282],"m025-066":[1066,1600],"lucido-logo":[1696,384],"turko-1":[1082,1538],"ai-ancestral":[1808,790],"m016-045":[1066,1600],"pathly-web":[1335,1634],"seed-logo":[1800,1950],"m028-071":[1069,1600],"mix-logo":[720,620],"concept-rocks":[2400,1600],"mix-poster2":[586,596],"m004-013":[1656,1098],"mix-characters":[1290,760],"herkimse-cover":[792,796],"pathly-logo":[1416,834],"mindful-3":[900,840],"sim-logo-white":[2400,2361],"sticker-st3":[616,616],"art-symphony":[1132,1134],"hack-1":[536,1008],"m016-043":[1066,1600],"m004-014":[1600,1452],"m007-028":[1179,1540],"mix-poster1":[586,590],"hinterhof-cd":[1322,1078],"m009-031":[1066,1600],"hack-3":[536,930],"troya-street":[1360,1400],"m021-057":[1030,1564],"m031-077":[1069,1600],"troya-1":[1170,1636],"m012-037":[1600,819]};
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion:reduce)');
+const soon=(fn,ms)=>RM.matches?fn():setTimeout(fn,ms);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dim=n=>DIMS[n]||[4,5];
+const tsrc=(n,full)=>{const[w,h]=dim(n);return `img/${n}${full||Math.max(w,h)<=1200?'':'-t'}.webp`};
+const pic=(n,o={})=>{const[w,h]=dim(n);return `<img src="${tsrc(n,o.full)}" width="${w}" height="${h}" alt="${esc(o.alt||'')}" ${o.eager?'':'loading="lazy"'} decoding="async"${o.cls?` class="${o.cls}"`:''}>`};
+
+/* ---------- data: graphic design ---------- */
+const P=[
+ {id:'solidarity-in-motion',t:'Solidarity in Motion',cat:'Branding',yr:'2026',cover:'sim-logo',fit:1,cb:'#F2EDD0',
+  sum:'A Hamburg dance community that brings immigrants and anyone feeling isolated together through movement. I built its identity: a logo that dances, a round sticker set, event banners and social content.',
+  meta:[['Role','Creative & brand designer'],['Context','EU-approved youth project, Hamburg'],['Scope','Logo · stickers · banner · social media'],['Also','Event planning & community building']],
+  link:['Instagram','https://www.instagram.com/solidarity.inmotion'],
+  kit:{logo:'sim-logo-white',lname:'Logo · reversed',lbg:'#5A4B9C',fav:{img:'sim-logo'},pal:[['Yellow','#E6C628'],['Green','#92C14B'],['Purple','#5A4B9C'],['Cream','#F2EDD0'],['Sky','#94D7EB']]},
+  stickers:['sticker-st2','sticker-st1','sticker-flow','sticker-st3','sticker-st4','sticker-st6'],
+  g:[['sim-banner','Event banner'],['sim-insta','Instagram profile and launch posts']]},
+ {id:'pathlyai',t:'PathlyAI',cat:'Product',yr:'2026',cover:'pathly-lamp',hero:'pathly-cover',
+  sum:'A hybrid career platform: AI does the heavy lifting, human recruiters validate the result. Its signature is the Pulse Lamp, a desk companion that glows green for a job match. Powered by AI, perfected by humans.',
+  meta:[['Role','CEO · visual identity & UX with the CPO'],['Team','Hanjoon Jeong, Ana Kurtskhalidze, Smriddhi Gupta'],['Context','Digital Lab project, University of Europe'],['Scope','Brand · website · app · Pulse Lamp · social · VR booth']],
+  kit:{logo:'pathly-logo',lbg:'#0E1130',fav:{t:'P',bg:'#0E1130',fg:'#2DD4A7'},url:'pathlyai.com',pal:[['Deep Navy','#0E1130'],['Mint Green','#2DD4A7'],['Indigo','#5B5FE9'],['Cloud White','#FFFFFF']]},
+  g:[['pathly-lamp','The Pulse Lamp'],['pathly-web','Landing page: "Let\'s light up your career path"'],['pathly-app','Platform dashboard'],['pathly-social','Social media launch'],['pathly-proto','Pulse Lamp, prototype 1'],['pathly-booth','The team at the booth'],['pathly-vr','VR booth']]},
+ {id:'lucido',t:'Lucido · Ano',cat:'Product',yr:'Concept',cover:'lucido-ano',hero:'lucido-cover',
+  sum:'Analog well-being. Lucid O is a mindfulness brand; Ano is its experience station. Choose an emotion card, watch sand move with sound, and see chaos settle into geometric order. Identify, embrace, evolve.',
+  meta:[['Type','Brand & product concept'],['Mission','Turn complex emotions into physical forms'],['Pillars','Identify · Embrace · Evolve']],
+  kit:{logo:'lucido-logo',lbg:'#000000',fav:{ring:1},pal:[['Void','#000000'],['Graphite','#292E2F'],['Mist','#C8CCCC'],['Lagoon','#13C0C4'],['Sand','#AF9A85']]},
+  g:[['lucido-ano','Ano, the experience station'],['lucido-station','Emotion card station'],['lucido-cards','"How are you feeling?"'],['lucido-principles','Operating principles of the experience'],['lucido-form','Design element: glass form'],['lucido-blob','Design element: iridescent form']]},
+ {id:'seedpuff',t:'SeedPuff',cat:'Product',yr:'Competition',cover:'seed-pack',
+  sum:'A circular herbal product that replaces waste with wildflowers: biodegradable, seed-infused filters that can sprout once discarded, and SeedApp, where an eco-buddy raccoon grows with every bloom on a global map.',
+  meta:[['Type','Product & brand concept'],['Entry','782610 · Responsible Consumption & Production'],['School','University of Europe for Applied Sciences']],
+  kit:{logo:'seed-logo',lbg:'#FFFFFF',fav:{img:'seed-logo'},pal:[['Sprout','#47B342'],['Bark','#C18349'],['Seed','#935121'],['Paper','#DFDDBD']]},
+  g:[['seed-board','Competition board'],['seed-app','SeedApp: green impact & eco-buddy'],['seed-mascot','The raccoon mascot'],['seed-people','Community blooms']]},
+ {id:'her-kimse',t:'Her Kimse',cat:'Branding',yr:'2025–26',cover:'herkimse-cover',
+  sum:'My podcast on philosophy, psychology and art, a space to remind us we are not alone. I produced and hosted it and built its whole visual world, making art both audible and visible.',
+  meta:[['Role','Creator, host & designer'],['Scope','Cover · episode graphics · content']],
+  link:['Listen on Spotify','https://open.spotify.com/show/6xG0W4FXNTcW8PRqgTN98C'],
+  kit:{logo:'herkimse-cover',lbg:'#5089E0',fav:{t:'H',bg:'#5089E0',fg:'#BCF87E'},pal:[['Blue','#5089E0'],['Lime','#BCF87E'],['Ink','#19222C'],['Mist','#E8F3F9']]},
+  g:[['herkimse-cover','Podcast cover'],['herkimse-wrapped','Spotify Wrapped: #1 show for 16 fans']]},
+ {id:'mix-it-up',t:'Mix It Up',cat:'Branding',yr:'',cover:'mix-poster1',
+  sum:'An international community I founded to raise awareness and challenge failing systems through art and compassion. Identity, mascot, products, a podcast series with artists and animated characters for social content.',
+  meta:[['Role','Founder, designer & curator'],['Scope','Identity · mascot · posters · motion graphics']],
+  kit:{logo:'mix-logo',lbg:'#86DCE7',fav:{t:'m',bg:'#979CE9',fg:'#B0D54A'},pal:[['Lilac','#979CE9'],['Dusk','#76709D'],['Lime','#B0D54A'],['Moss','#97B536'],['Bone','#F7F8F1']]},
+  g:[['mix-mascot','Mascot'],['mix-poster1','"Sanatta Beden Algısı" event poster'],['mix-poster2','"Sanatın İyileştirici Gücü" event poster'],['mix-characters','Characters for animated podcast videos']]},
+ {id:'gali-gali',t:'Gali Gali',cat:'Branding',yr:'',cover:'gali-stickers',
+  sum:'Logos and order stickers for an Istanbul clothing brand that deconstructs gender norms. Design as more than aesthetics: a tool for liberation.',
+  meta:[['Client','Gali Gali, Istanbul'],['Scope','Logo variations · sticker set']],
+  kit:{logo:'gali-logos',lbg:'#FFFFFF',fav:{t:'G',bg:'#141410',fg:'#EDC922'},pal:[['Ink','#141410'],['Teal','#23A790'],['Sun','#EDC922'],['Cocoa','#845D48'],['Sky','#88E0E6']]},
+  g:[['gali-logos','Logo variations'],['gali-stickers','"Clothing has no gender" sticker set']]},
+ {id:'hack-the-loop',t:'Hack the Loop',cat:'Branding',yr:'',cover:'hack-4',
+  sum:'Print-ready assets for an Istanbul community making the gaming industry more inclusive and liberating for women and LGBTQ+ creators.',
+  meta:[['Role','Community member & designer'],['Scope','Print · flyers · visual content']],
+  kit:{pal:[['Lavender','#C196D4'],['Haze','#DFD7F2'],['Butter','#EEE39A'],['Plum','#935D8C'],['Mint','#6DBF75']]},
+  g:[['hack-1','Poster'],['hack-2','Flyer'],['hack-3','Flyer, back'],['hack-4','Poster']]},
+ {id:'niva-stock',t:'Niva Stock',cat:'Branding',yr:'',cover:'niva-logo',fit:2,cb:'#4E6154',
+  sum:'A friendly, memorable mark for a marketplace account of editable stock assets, made to stand out in a crowded field.',
+  meta:[['Type','Logo & identity'],['Use','Marketplace profile, previews']],
+  kit:{logo:'niva-logo',lbg:'#4E6154',fav:{t:'N',bg:'#4E6154',fg:'#C9D9A1'},pal:[['Forest','#4E6154'],['Sage','#93B892'],['Pale lime','#C9D9A1'],['White','#FAFCFA']]},
+  g:[]},
+ {id:'yu-lung-mark',t:'Yu Lung — personal mark',cat:'Branding',yr:'',cover:'mark-colour',fit:1,cb:'#141614',
+  sum:'My own signature, drawn from the whiskers of the Yu-Lung, the jade dragon. Natural tones for the identity, a jewel-toned version for my art. It is also this site\'s favicon.',
+  meta:[['Type','Personal branding'],['Idea','Tradition meets a clean, flowing modern line']],
+  kit:{logo:'mark-natural',lname:'Logo · natural tones',lbg:'#FAF5E5',fav:{img:'mark-colour'},pal:[['Jade dark','#1F3926'],['Jade','#3F8961'],['Clay','#C48354'],['Shell','#FAF5E5'],['Orchid','#944D86'],['Lagoon','#226A85']]},
+  g:[]},
+ {id:'turkodiroma',t:'Turkodiroma tour poster',cat:'Posters',yr:'',cover:'turko-2',
+  sum:'A concert tour poster for the "subconscious pop" group Turkodiroma, whose mission to say the unsaid echoes my own. Their psychological sound becomes a circus of characters.',
+  meta:[['Client','Turkodiroma'],['Use','Tour dates & social media']],
+  kit:{pal:[['Sky','#8BC8DF'],['Field','#2F8545'],['Lake','#36859E'],['Sand','#E8CE98'],['Earth','#463329']]},
+  g:[['turko-2','Key visual'],['turko-1','Tour dates poster']]},
+ {id:'terras-gauda',t:'Terras Gauda',cat:'Posters',yr:'',cover:'terras-2',
+  sum:'For the Terras Gauda poster competition: the balance between minimalism and intricate detail, reading the house\'s deep-rooted heritage through a modern lens.',
+  meta:[['Type','Poster competition entry']],
+  kit:{pal:[['Rust','#C95926'],['Vine','#679F4E'],['Slate','#536798'],['Wine','#F4E19C']]},
+  g:[['terras-2','Poster, orange'],['terras-1','Poster, green']]},
+ {id:'troya-festival',t:'63rd Troya Festival',cat:'Posters',yr:'2026',cover:'troya-1',
+  sum:'Lifting Troy out of the shadows of war into peace and art: the Trojan horse redrawn as a graceful figure in Çanakkale\'s famous ceramic patterns.',
+  meta:[['Type','Festival poster'],['Event','9–13 August 2026, Çanakkale']],
+  kit:{pal:[['Honey','#F8DC7F'],['Sun','#ECAD08'],['Aegean','#98C9C5'],['Iznik blue','#275288']]},
+  g:[['troya-1','Poster'],['troya-street','In the street']]},
+ {id:'hinterhof',t:'Hinterhof',cat:'Covers',yr:'',cover:'hinterhof-cd',fit:2,cb:'#1B2236',
+  sum:'Cover art for an electronic music release about confronting the past, letting go and the painful process of release.',
+  meta:[['Type','Album cover']],
+  kit:{pal:[['Night','#10161E'],['Dusk','#212C4A'],['Moss','#44360C'],['Olive','#796D14'],['Bone','#F4F4F1']]},
+  g:[['hinterhof-cd','CD packaging'],['hinterhof-wide','Wide artwork']]},
+ {id:'cigdem',t:'Çiğdem',cat:'Covers',yr:'',cover:'cigdem-cover',
+  sum:'Cover for an Izmir-based hip-hop artist: old-school simplicity around the city\'s iconic çiğdem (sunflower seed) culture.',
+  meta:[['Type','Single cover']],
+  kit:{pal:[['Paper','#E9E7AF'],['Bowl','#4994A3'],['Husk','#9AA46B'],['Ink','#252716']]},
+  g:[['cigdem-cover','Cover'],['cigdem-vinyl','Vinyl mock-up']]},
+ {id:'wax-tailor',t:'Wax Tailor tribute',cat:'Covers',yr:'',cover:'wax-art',
+  sum:'A tribute to Wax Tailor\'s cinematic trip-hop: layered textures and a cassette tape, the way he samples sounds into new worlds. He shared it himself.',
+  meta:[['Type','Illustration']],
+  kit:{pal:[['Olive','#555635'],['Coffee','#211910'],['Skin','#EDD0B1'],['Brass','#C1A266'],['Sage','#5A7A5B']]},
+  g:[['wax-art','Illustration'],['wax-share','Shared by Wax Tailor']]},
+ {id:'mindfulness-stickers',t:'Motivation & mindfulness',cat:'Covers',yr:'',cover:'mindful-2',
+  sum:'A series of illustrations and stickers as gentle reminders for daily life: enjoy little things, be thankful for Mother Nature, go on a journey.',
+  meta:[['Type','Illustration · sticker series']],
+  kit:{pal:[['Leaf','#79D981'],['Sky','#88DEE6'],['Denim','#6F809D'],['Lilac grey','#B2A8B1']]},
+  g:[['mindful-1','Go on a journey'],['mindful-2','Be thankful for Mother Nature'],['mindful-3','Enjoy little things'],['mindful-stickers','The series together']]}
+];
+const CATS=[['All','all'],['Branding','Branding'],['Product','Product'],['Posters','Posters'],['Covers & illustration','Covers']];
+const CATNAME={Branding:'Brand identity',Product:'Product & brand',Posters:'Poster',Covers:'Cover art & illustration'};
+
+/* ---------- data: modelling ---------- */
+const CH=[
+ ['Colour & collage','yellow, red & one cat','Concept editorials',['hero-sofa','concept-collage']],
+ ['Berlin, in lace','plaid + lace, forever','Campaign · Colocynth SS25 "Stem be flexible" · Berlin, June 2025',['m004-013','m006-024','m006-025','m007-026','m007-027','m007-028','m008-029','m008-030','m009-031','m009-032','m009-033']],
+ ['Istanbul, at full stretch','golden hour on the Golden Horn','Campaign · Gali Gali designer clothing · Galata, Istanbul',['m004-014','m011-035','m012-036','m012-037','m012-038','m013-039']],
+ ['Salt, stone & cactus','balance is a pose too','Movement · barefoot on the rocks, gold chain, freckles & wind',['concept-rocks','m004-015','m015-041','m015-042','m016-043','m016-044','m016-045','m016-046']],
+ ['Into the tide','the sky did its part','Water · sea, sand & a brewing sky',['m004-016','m018-048','m018-049','m018-050','m019-051','m019-052','m019-053','m019-054']],
+ ['Wind & paisley','the scarf did the work','Outdoors · hilltop, ocean below',['m004-017','m021-056','m021-057','m022-058','m022-059']],
+ ['Rug, mirror & wicker','home turf','At home · patterned rug, round mirror, wicker chair',['m004-018','m024-061','m024-062','m024-063','m025-064','m025-065','m025-066','m025-067']],
+ ['Beads & green light','dripping in beads','Mood · beaded headpiece, green walls, lights low',['m004-019','m027-069','m027-070','m028-071','m028-072']],
+ ['Night in','rosé o\'clock','Story · kitchen, hallway, sofa, with a co-star',['m004-020','m030-074','m030-075','m031-076','m031-077','m031-078','m031-079']],
+ ['Characters','yes, the ears are fake','Play · mime, elf, houseplant',['m004-021','m033-081','m033-082','m034-083','m034-084','m034-085']],
+ ['Lights on, lights off','blue liner era','Studio & after dark · bathtub, fisheye, star clips',['m004-022','m036-087','m036-088','m036-089','m037-090','m037-091']]
+];
+const DIGI=['m001-001','m001-003','m003-010'];
+const ST=[['Height',166,'h'],['Bust',77],['Waist',68],['Hips',87],['Size','XS / S'],['Hair','Brown & blonde'],['Eyes','Brown'],['Tattoos','Yes']];
+
+/* ---------- data: other ---------- */
+const ART=[
+ ['art-frequency','Children of Frequency','Altonale Kunst 2025, Hamburg, theme "Resonance". Faces traded for machines; the sphere at the centre is the shared beat.'],
+ ['art-shell','Bearer of the Shell','The turtle walks humanity\'s railway tracks at its own pace. Wisdom belongs to those who walk slowly.'],
+ ['art-altonale','On show, Altonale 2025','Exhibited in the window of a Hi-Fi store.'],
+ ['art-cube','Collective order','Figures struggle to align giant cubes: the work of building something together.'],
+ ['art-becoming','Becoming','Sharp geometric shifts for an identity still under construction.'],
+ ['art-circus','The stage','Living your truth under the piercing gaze of outsiders.'],
+ ['art-symphony','Collective symphony','Life as a dance around one instrument, each of us playing a different part.'],
+ ['art-belonging','Belonging','Waves and foliage mirror the figures: part of nature\'s flow, not separate from it.'],
+ ['art-progress','Two worlds','The cold machinery of "progress" against the last fragile remnants of nature.'],
+ ['art-overwhelm','Overwhelm','A labyrinth of red texture and watching eyes: anxiety made visible.'],
+ ['art-dj','Frequency study','Radio heads, turntables and a shared vibration.'],
+ ['art-objects','Painted objects','A ukulele, a drum and a canvas given a soul, a history and a unique identity.']
+];
+const AI=[
+ ['ai-place','The Place','You are where you belong: past and future meet in a gilded mirror.'],
+ ['ai-portrait1','Energy portraits','Photography with AI support, crystallising the joy in a smile.'],
+ ['ai-ancestral','Ancestral Echoes','My own photograph blended with a dreamscape of ancestral masks.'],
+ ['ai-portrait2','Energy portraits','The hidden light in someone\'s eyes, projected outward.'],
+ ['ai-field','Dreamscape','AI-deepened colour and texture for a surreal yet familiar landscape.']
+];
+const OL=[
+ ['Her Kimse podcast','Philosophy, psychology and art; concept, research, audio and branding.','Spotify ↗','https://open.spotify.com/show/6xG0W4FXNTcW8PRqgTN98C'],
+ ['Yu Lung Art','My independent art platform: nature-inspired patterns, tattoo designs, stickers and merch.','Instagram ↗','https://www.instagram.com/yulungart'],
+ ['Evoke Beyond Visible','Digital artist: print-ready designs, charms and keychains, social video.','Instagram ↗','https://www.instagram.com/evokebeyondvisible'],
+ ['"What is Love?"','Co-created social impact project on toxic relationship patterns, with podcast episodes and campaigns.','Instagram ↗','https://www.instagram.com/sevgineydiprojesi']
+];
+
+/* ---------- tabs ---------- */
+const TABS=['design','modelling','other'];
+const ind=$('.tabs .ind');
+function moveInd(){const b=$(`.tabs [aria-selected=true]`);if(!b)return;ind.style.width=b.offsetWidth+'px';ind.style.transform=`translateX(${b.offsetLeft-4}px)`;ind.style.left='4px'}
+function showTab(t,scroll){
+  if(!TABS.includes(t))t='design';
+  $$('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));
+  TABS.forEach(k=>{$('#p-'+k).hidden=k!==t});
+  moveInd();
+  try{localStorage.setItem('yc-tab',t)}catch(e){}
+  if(scroll){const y=$('#work').getBoundingClientRect().top+scrollY-($('#top').offsetHeight)+2;scrollTo({top:y,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+  observe();
+}
+$$('.tabs button').forEach(b=>b.addEventListener('click',()=>{history.replaceState(null,'','#'+b.dataset.tab);showTab(b.dataset.tab,scrollY>$('#work').offsetTop-200)}));
+$$('[data-go]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();history.replaceState(null,'','#'+b.dataset.go);showTab(b.dataset.go,true)}));
+addEventListener('resize',moveInd);
+document.fonts&&document.fonts.ready.then(moveInd);
+addEventListener('scroll',()=>$('#top').classList.toggle('sc',scrollY>10),{passive:true});
+
+/* ---------- hero: plant, stone, dragon ---------- */
+const HC=['Collective symphony · painting','Lucido · product concept','Concept editorial · modelling'];
+let hi=2,hT;
+const hImgs=$$('#hfig img'),hBtns=$$('.phil button');
+function setH(i){hi=i;hImgs.forEach((im,k)=>im.classList.toggle('on',k===i));hBtns.forEach((b,k)=>b.classList.toggle('on',k===i));$('#hcap').textContent=HC[i]}
+function autoH(){clearInterval(hT);if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;hT=setInterval(()=>setH((hi+1)%3),3800)}
+hBtns.forEach((b,i)=>{b.addEventListener('mouseenter',()=>{setH(i);clearInterval(hT)});b.addEventListener('click',()=>{setH(i);autoH()});b.addEventListener('mouseleave',autoH)});
+autoH();
+const hf=$('#hfig');
+if(matchMedia('(pointer:fine)').matches){hf.addEventListener('mousemove',e=>{const r=hf.getBoundingClientRect();hf.style.setProperty('--ry',((e.clientX-r.left)/r.width-.5)*7+'deg');hf.style.setProperty('--rx',-((e.clientY-r.top)/r.height-.5)*7+'deg')});hf.addEventListener('mouseleave',()=>{hf.style.setProperty('--ry','0deg');hf.style.setProperty('--rx','0deg')})}
+$('#cDesign').textContent=P.length+' projects';
+$('#cModel').textContent=CH.length+' stories';
+
+/* ---------- design grid ---------- */
+let filt='all';
+$('#chips').innerHTML=CATS.map(([l,v])=>`<button data-f="${v}" aria-pressed="${v==='all'}">${l}</button>`).join('');
+$('#dgrid').innerHTML=P.map((p,i)=>`<button class="card rv" data-p="${i}" data-c="${p.cat}" data-cur style="--cb:${p.cb||'var(--card)'}"><div class="im">${pic(p.cover,{alt:p.t,cls:p.fit===2?'fit2':p.fit?'fit':''})}</div><h3>${esc(p.t)}</h3><p>${CATNAME[p.cat]}${p.yr?' · '+esc(p.yr):''}</p></button>`).join('');
+$$('#chips button').forEach(b=>b.addEventListener('click',()=>{filt=b.dataset.f;$$('#chips button').forEach(x=>x.setAttribute('aria-pressed',x===b));$$('#dgrid .card').forEach(c=>{const on=filt==='all'||c.dataset.c===filt;c.classList.toggle('out',!on);if(on){c.classList.remove('in');requestAnimationFrame(()=>c.classList.add('in'))}})}));
+$$('#dgrid .card').forEach(c=>c.addEventListener('click',()=>soon(()=>openP(+c.dataset.p),240)));
+
+/* ---------- project sheet ---------- */
+const sheet=$('#sheet');let cur=-1,lastFocus=null;
+const visible=()=>P.map((p,i)=>i).filter(i=>filt==='all'||P[i].cat===filt);
+function fav(f,cls=''){if(!f)return'';if(f.img)return `<span class="fv ${cls}"><img src="${tsrc(f.img)}" alt=""></span>`;if(f.ring)return `<span class="fv ring ${cls}"></span>`;return `<span class="fv ${cls}" style="background:${f.bg};color:${f.fg}">${esc(f.t)}</span>`}
+function kitHTML(p){
+  const k=p.kit;if(!k)return'';
+  const pal=`<div><h5>Colour palette · tap to copy</h5><div class="palbar">${k.pal.map(c=>`<i style="background:${c[1]}"></i>`).join('')}</div><div class="pal">${k.pal.map(c=>`<button class="sw" data-hex="${c[1]}"><i style="background:${c[1]}"></i><b>${esc(c[0])}</b><span>${c[1]}</span></button>`).join('')}</div></div>`;
+  if(!k.logo)return `<div class="kit" style="grid-template-columns:1fr">${pal}</div>`;
+  return `<div class="kit"><div><h5>${esc(k.lname||'Logo')}</h5><div class="klogo" style="background:${k.lbg}">${pic(k.logo,{full:1,alt:p.t+' logo'})}</div></div>
+  <div><h5>Favicon</h5><div class="browser"><div class="bt"><div class="dots"><i></i><i></i><i></i></div><div class="tb">${fav(k.fav)}<span>${esc(p.t)}</span></div></div><div class="url">${esc(k.url||'16 px · browser tab')}</div></div><div class="favs">${fav(k.fav,'s32')}${fav(k.fav)}<small>32 · 64 px</small></div></div>${pal}</div>`;
+}
+function openP(i,push=true){
+  const p=P[i];cur=i;
+  const v=visible(),pos=v.indexOf(i);
+  const hn=p.hero||p.cover,[hw,hh]=dim(hn);
+  $('#sBody').innerHTML=`<div class="shero" style="--hb:${p.cb||'var(--card)'};${p.fit?'--hp:clamp(24px,6vw,72px)':''}"><img src="img/${hn}.webp" width="${hw}" height="${hh}" alt="${esc(p.t)}" style="width:min(100%,${Math.round(hw*1.4)}px)"></div>
+  <div class="stitle"><div><p class="cat">${CATNAME[p.cat]}${p.yr?' · '+esc(p.yr):''}</p><h2 id="sTitle">${esc(p.t)}</h2><p class="sum">${esc(p.sum)}</p></div>
+  <dl class="smeta">${p.meta.map(m=>`<div><dt>${esc(m[0])}</dt><dd>${esc(m[1])}</dd></div>`).join('')}${p.link?`<div><dt>Link</dt><dd><a href="${p.link[1]}" target="_blank" rel="noopener">${esc(p.link[0])} ↗</a></dd></div>`:''}</dl></div>
+  ${kitHTML(p)}
+  ${p.stickers?`<div class="stk">${p.stickers.map((s,j)=>`<button data-lb="s${j}" style="--r:${[-6,4,-3,7,-8,3][j]}deg" aria-label="Sticker ${j+1}">${pic(s,{alt:'Round sticker'})}</button>`).join('')}</div>`:''}
+  ${p.g.length?`<div class="gal">${p.g.map((g,j)=>`<button data-lb="g${j}" aria-label="Enlarge: ${esc(g[1])}">${pic(g[0],{alt:g[1]})}</button>`).join('')}</div>`:''}
+  <div class="snext">${pos>0?`<button data-to="${v[pos-1]}">Previous<b>${esc(P[v[pos-1]].t)}</b></button>`:'<span></span>'}${pos<v.length-1?`<button data-to="${v[pos+1]}">Next project<b>${esc(P[v[pos+1]].t)}</b></button>`:`<button id="sBack">Back to<b>All projects</b></button>`}</div>`;
+  $('#sCount').textContent=`${pos+1} / ${v.length}`;
+  $('#sPrev').disabled=pos<=0;$('#sNext').disabled=pos>=v.length-1;
+  $('#sPrev').style.opacity=pos<=0?.35:1;$('#sNext').style.opacity=pos>=v.length-1?.35:1;
+  if(sheet.hidden){lastFocus=document.activeElement;sheet.hidden=false;document.body.style.overflow='hidden'}
+  sheet.scrollTop=0;
+  if(push)history.replaceState(null,'','#'+p.id);
+  const items=p.g.map(g=>({n:g[0],t:p.t,c:g[1]})),sItems=(p.stickers||[]).map(s=>({n:s,t:p.t,c:'Round sticker set'}));
+  $$('#sBody [data-lb]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.lb;k[0]==='s'?openLB(sItems,+k.slice(1)):openLB(items,+k.slice(1))}));
+  $$('#sBody [data-to]').forEach(b=>b.addEventListener('click',()=>openP(+b.dataset.to)));
+  const bk=$('#sBack');bk&&bk.addEventListener('click',closeP);
+  $$('#sBody .sw').forEach(b=>b.addEventListener('click',()=>copy(b.dataset.hex,b.dataset.hex+' copied')));
+  sheet.focus({preventScroll:true});
+}
+function closeP(){if(sheet.hidden)return;sheet.hidden=true;document.body.style.overflow='';history.replaceState(null,'','#design');lastFocus&&lastFocus.focus&&lastFocus.focus({preventScroll:true})}
+$('#sClose').addEventListener('click',closeP);
+$('#sPrev').addEventListener('click',()=>{const v=visible(),p=v.indexOf(cur);if(p>0)openP(v[p-1])});
+$('#sNext').addEventListener('click',()=>{const v=visible(),p=v.indexOf(cur);if(p<v.length-1)openP(v[p+1])});
+
+/* ---------- modelling ---------- */
+let unit='cm';
+function fmt(s){if(typeof s[1]!=='number')return s[1];if(unit==='cm')return s[1]+' cm';const inch=s[1]/2.54;if(s[2]==='h'){const ft=Math.floor(inch/12),r=Math.round((inch-ft*12)*2)/2;return `${ft}′${r}″`}return (Math.round(inch*2)/2)+'″'}
+function stats(){$('#stats').innerHTML=ST.map(s=>`<div><dt>${s[0]}</dt><dd>${fmt(s)}</dd></div>`).join('')}
+stats();
+$$('.unit button').forEach(b=>b.addEventListener('click',()=>{unit=b.dataset.u;$$('.unit button').forEach(x=>x.setAttribute('aria-pressed',x===b));stats()}));
+$('#digi').innerHTML=DIGI.map((n,i)=>`<button data-i="${i}" aria-label="Digital ${i+1}">${pic(n,{alt:'Natural digital'})}</button>`).join('');
+const digiItems=DIGI.map(n=>({n,t:'Natural digitals',c:'Portrait & full length, no fuss'}));
+$$('#digi button').forEach(b=>b.addEventListener('click',()=>openLB(digiItems,+b.dataset.i)));
+$('#chaps').innerHTML=CH.map((c,ci)=>`<article class="chap rv"><div class="hd"><span class="n">${String(ci).padStart(2,'0')}</span><h4>${esc(c[0])}</h4><span class="hand">${esc(c[1])}</span><div class="nav"><button data-s="-1" aria-label="Scroll back">←</button><button data-s="1" aria-label="Scroll forward">→</button></div><p class="mt">${esc(c[2])} · ${c[3].length} frames</p></div><div class="strip" tabindex="0" aria-label="${esc(c[0])} photos">${c[3].map((n,j)=>`<button data-j="${j}" aria-label="Open photo ${j+1}">${pic(n,{alt:c[0]+' photo '+(j+1)})}</button>`).join('')}</div></article>`).join('');
+$$('.chap').forEach((el,ci)=>{
+  const s=el.querySelector('.strip'),items=CH[ci][3].map(n=>({n,t:CH[ci][0],c:CH[ci][2]}));
+  let moved=false;
+  s.querySelectorAll('button').forEach(b=>b.addEventListener('click',e=>{if(moved){e.preventDefault();return}openLB(items,+b.dataset.j)}));
+  el.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>s.scrollBy({left:+b.dataset.s*s.clientWidth*.8,behavior:'smooth'})));
+  s.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();s.scrollBy({left:(e.key==='ArrowRight'?1:-1)*s.clientWidth*.6,behavior:'smooth'})}});
+  let down=false,sx=0,sl=0;
+  s.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;down=true;moved=false;sx=e.clientX;sl=s.scrollLeft;s.style.scrollSnapType='none'});
+  addEventListener('pointermove',e=>{if(!down)return;const d=e.clientX-sx;if(Math.abs(d)>5)moved=true;s.scrollLeft=sl-d});
+  addEventListener('pointerup',()=>{if(!down)return;down=false;s.style.scrollSnapType='';setTimeout(()=>moved=false,0)});
+});
+
+/* ---------- other ---------- */
+const tile=(a,i,k)=>`<button class="tile rv" data-k="${k}" data-i="${i}">${'<div class="im">'+pic(a[0],{alt:a[1]})+'</div>'}<h4>${esc(a[1])}</h4><p>${esc(a[2])}</p></button>`;
+$('#oArt').innerHTML=ART.map((a,i)=>tile(a,i,'art')).join('');
+$('#oAi').innerHTML=AI.map((a,i)=>tile(a,i,'ai')).join('');
+const oItems={art:ART.map(a=>({n:a[0],t:a[1],c:a[2]})),ai:AI.map(a=>({n:a[0],t:a[1],c:a[2]}))};
+$$('.tile').forEach(b=>b.addEventListener('click',()=>soon(()=>openLB(oItems[b.dataset.k],+b.dataset.i),200)));
+$('#oList').innerHTML=OL.map(o=>o[3]?`<a href="${o[3]}" target="_blank" rel="noopener"><b>${esc(o[0])}</b><span>${esc(o[1])}</span><i>${esc(o[2])}</i></a>`:`<div class="row"><b>${esc(o[0])}</b><span>${esc(o[1])}</span><i></i></div>`).join('');
+
+/* ---------- lightbox ---------- */
+const lb=$('#lb');let L=[],li=0,lbFocus=null;
+function drawLB(){const it=L[li];const im=$('#lbI');im.src=`img/${it.n}.webp`;im.alt=it.c||it.t;$('#lbC').innerHTML=`<b>${esc(it.t)}</b>${esc(it.c||'')}`;$('#lbN').textContent=`${li+1} / ${L.length}`;im.style.animation='none';im.offsetHeight;im.style.animation='';const one=L.length<2;$('#lbP').style.visibility=$('#lbNx').style.visibility=one?'hidden':'visible';if(L[li+1]){const p=new Image();p.src=`img/${L[li+1].n}.webp`}}
+function openLB(items,i){L=items;li=i;lbFocus=document.activeElement;lb.hidden=false;document.body.style.overflow='hidden';drawLB();$('#lbX').focus({preventScroll:true})}
+function closeLB(){lb.hidden=true;if(sheet.hidden)document.body.style.overflow='';lbFocus&&lbFocus.focus&&lbFocus.focus({preventScroll:true})}
+const step=d=>{li=(li+d+L.length)%L.length;drawLB()};
+$('#lbX').addEventListener('click',closeLB);$('#lbP').addEventListener('click',()=>step(-1));$('#lbNx').addEventListener('click',()=>step(1));
+lb.addEventListener('click',e=>{if(e.target===lb||e.target.id==='lbF')closeLB()});
+let tx=null;$('#lbF').addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});$('#lbF').addEventListener('touchend',e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>45)step(d<0?1:-1);tx=null});
+addEventListener('keydown',e=>{
+  if(!PV.hidden)return;
+  if(!lb.hidden){if(e.key==='Escape')closeLB();if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1);return}
+  if(!sheet.hidden){if(e.key==='Escape')closeP();if(e.key==='ArrowRight')$('#sNext').click();if(e.key==='ArrowLeft')$('#sPrev').click()}
+});
+
+/* ---------- copy & toast ---------- */
+let tT;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tT);tT=setTimeout(()=>t.classList.remove('on'),1800)}
+function copy(txt,msg){const ok=()=>toast(msg);try{navigator.clipboard.writeText(txt).then(ok,()=>toast(txt))}catch(e){toast(txt)}}
+$('#mail').addEventListener('click',()=>{copy('yesimcaglar22@hotmail.com','Email copied');$('#mailHint').textContent='Copied';setTimeout(()=>$('#mailHint').textContent='Copy email',2000)});
+
+/* ---------- cursor ---------- */
+const cu=$('#cur');
+if(matchMedia('(pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+  addEventListener('mousemove',e=>{cu.style.setProperty('--x',e.clientX+'px');cu.style.setProperty('--y',e.clientY+'px');cu.classList.toggle('on',!!e.target.closest('[data-cur]')&&sheet.hidden)},{passive:true});
+}
+
+/* ---------- reveal ---------- */
+let io;function observe(){if(!('IntersectionObserver' in window)){$$('.rv').forEach(e=>e.classList.add('in'));return}io=io||new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}}),{rootMargin:'0px 0px -6% 0px'});$$('.rv:not(.in)').forEach(e=>io.observe(e))}
+
+
+/* ---------- portfolio pdf viewer ---------- */
+const PV=$('#pv'),deck=$('#pvDeck'),NP=37;let pvi=0,pvFocus=null;
+deck.innerHTML=Array.from({length:NP},(_,i)=>`<div class="pvp"><img src="img/pf/p${String(i+1).padStart(2,'0')}.webp" width="1800" height="1350" alt="Portfolio page ${i+1}" ${i<2?'':'loading="lazy"'} decoding="async"></div>`).join('');
+const pvGo=(i,b='smooth')=>{pvi=Math.max(0,Math.min(NP-1,i));deck.scrollTo({left:pvi*deck.clientWidth,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':b})};
+const pvSync=()=>{const i=Math.round(deck.scrollLeft/Math.max(1,deck.clientWidth));pvi=i;$('#pvN').textContent=`${i+1} / ${NP}`;$('#pvR').value=i+1};
+deck.addEventListener('scroll',()=>requestAnimationFrame(pvSync),{passive:true});
+function openPV(i=0){pvFocus=document.activeElement;PV.hidden=false;document.body.style.overflow='hidden';pvGo(i,'auto');pvSync();PV.focus({preventScroll:true})}
+function closePV(){PV.hidden=true;if(sheet.hidden&&lb.hidden)document.body.style.overflow='';pvFocus&&pvFocus.focus&&pvFocus.focus({preventScroll:true})}
+$$('[data-pdf]').forEach(b=>b.addEventListener('click',()=>openPV(+b.dataset.pdf||0)));
+$('#pvX').addEventListener('click',closePV);
+$('#pvP').addEventListener('click',()=>pvGo(pvi-1));$('#pvNx').addEventListener('click',()=>pvGo(pvi+1));
+$('#pvR').addEventListener('input',e=>pvGo(+e.target.value-1,'auto'));
+addEventListener('resize',()=>{if(!PV.hidden)pvGo(pvi,'auto')});
+addEventListener('keydown',e=>{if(PV.hidden)return;if(e.key==='Escape')closePV();if(e.key==='ArrowRight'){e.preventDefault();pvGo(pvi+1)}if(e.key==='ArrowLeft'){e.preventDefault();pvGo(pvi-1)}},true);
+
+/* ---------- soft, bubble-like touch ---------- */
+const SOFT='.card,.tile,.go button,.chips button,.btn,.pdfcov,.strip button,.digi button,.gal button,.stk button,.list a,.contact a,.contact button,.tabs button,.sw,.pn,.chap .nav button,.snext button,.unit button,.cta,.brand,.sbar .x';
+const NORIP='.stk button,.sw,.pn,.chap .nav button,.snext button,.unit button,.tabs button,.brand,.sbar .x';
+document.addEventListener('pointerdown',e=>{
+  if(RM.matches||e.button>0)return;
+  const el=e.target.closest(SOFT);if(!el)return;
+  el.classList.remove('boing');void el.offsetWidth;el.classList.add('press');
+  if(!el.matches(NORIP)){const r=el.getBoundingClientRect(),b=document.createElement('span');b.className='bub';b.style.cssText=`--x:${e.clientX-r.left}px;--y:${e.clientY-r.top}px;--s:${Math.max(r.width,r.height)*2.2}px`;el.appendChild(b);b.addEventListener('animationend',()=>b.remove(),{once:true})}
+  const up=()=>{removeEventListener('pointerup',up);removeEventListener('pointercancel',up);el.classList.remove('press');void el.offsetWidth;el.classList.add('boing');const end=ev=>{if(ev.target===el&&ev.animationName==='jelly'){el.classList.remove('boing');el.removeEventListener('animationend',end)}};el.addEventListener('animationend',end)};
+  addEventListener('pointerup',up);addEventListener('pointercancel',up);
+},{passive:true});
+if(matchMedia('(pointer:fine)').matches){document.addEventListener('pointermove',e=>{const c=e.target.closest('.card,.tile');if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')},{passive:true})}
+
+/* ---------- routing ---------- */
+function route(){const h=location.hash.slice(1);const pi=P.findIndex(p=>p.id===h);
+  if(pi>-1){showTab('design');openP(pi,false);return}
+  if(!lb.hidden)closeLB();
+  if(!sheet.hidden){sheet.hidden=true;document.body.style.overflow=''}
+  if(TABS.includes(h)){showTab(h);return}
+  if(h==='about'){return}
+  let t='design';try{t=localStorage.getItem('yc-tab')||'design'}catch(e){}
+  showTab(t)}
+addEventListener('hashchange',route);
+route();
+}
+</script>
+</body>
+</html>
