@@ -1,6 +1,14 @@
-# Yesim Caglar — Portfolio
+# Yesim Caglar, portfolio
 
-Multidisciplinary creative based in Hamburg: graphic design, modelling and art.
+Static website, no build step. Open `index.html` through any web server.
 
-This is a static website (HTML + images). To publish it with GitHub Pages:
-**Settings → Pages → Build and deployment → Deploy from a branch → `main` / `(root)`**.
+- `content.js`: every project, text and picture list. Edit this to change or add work.
+- `world.js`: the dragon, the stone and the plant made of light (WebGL2, no libraries).
+- `app.js`: page behaviour. `style.css`: look. `fonts/`: Grenze Gotisch and Archivo (SIL Open Font License 1.1), self-hosted.
+- `img/`: pictures. Names ending in `-t` are smaller versions used in lists. `img/new/`: EVOKE, Mandala, Solidarity stacks, Yu Lung Art.
+
+## Adding a project
+1. Put the pictures in `img/` and a 1200 x 1500 cover named `mk-<id>.webp`, plus a smaller `mk-<id>-t.webp`.
+2. Add their sizes to `DIMS` and a new entry to `P` in `content.js`. Pictures over 1200 px need a `-t` version.
+
+Publishing: GitHub, Settings, Pages, Deploy from a branch, `main` / root.
