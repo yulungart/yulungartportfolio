@@ -159,7 +159,7 @@ function where() {
   const g = Math.max(0, Math.min(1, (y - z.offsetTop + h * .3) / Math.max(1, z.offsetHeight - h * .4)));
   if (n === 'stone') W.place('stone', tall ? 0 : asp * .46, tall ? .30 : .14, (tall ? .60 : .92) * (1 + g * g * .75), g * 1.7);
   if (n === 'plant') W.place('plant', tall ? 0 : asp * .50, tall ? .30 : .04, tall ? .68 : 1.02, g * 1.4);
-  if (n === 'ring') { const r = $('#mail b').getBoundingClientRect(), k = Math.min(asp * .70, .66); W.mode('ring', [((r.left + r.width / 2) / innerWidth * 2 - 1) * asp, 1 - (r.top + r.height / 2) / h * 2], k); }
+  if (n === 'ring') { const r = $('#mail b').getBoundingClientRect(), k = Math.min(asp * .70, .66); W[W.playing ? 'ringAt' : 'mode']('ring', [((r.left + r.width / 2) / innerWidth * 2 - 1) * asp, 1 - (r.top + r.height / 2) / h * 2], k); }
   if (n !== zone && !introOn) { zone = n; go(n); const id = {stone: 'design', calm2: 'modelling', plant: 'modelling', dragon: 'other', calm3: 'other', ring: 'about'}[n] || (n === 'calm' ? (z.id === 'about' ? 'about' : 'design') : ''); $$('[data-nav]').forEach(a => a.dataset.nav === id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')); if (RM && W.redraw) W.redraw(); }
 }
 function go(n) {

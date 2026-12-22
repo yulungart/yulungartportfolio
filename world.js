@@ -166,28 +166,30 @@ let S = {}, W = 1, H = 1, asp = 1, vh = innerHeight, q = Math.min(devicePixelRat
 function size() { const h = cv.clientHeight, wd = cv.clientWidth; const nw = Math.round(wd * q), nh = Math.round(h * q); vh = h; asp = wd / h; if (nw === W && nh === H) return; W = nw; H = nh; cv.width = W; cv.height = H; for (const k in S) { gl.deleteTexture(S[k].t); gl.deleteFramebuffer(S[k].f); } const a = W >> 2, b = H >> 2; S = {m: fbo(W, H), a: fbo(a, b), b: fbo(a, b), c: fbo(a >> 1, b >> 1), d: fbo(a >> 1, b >> 1)}; }
 
 /* ---------- the dragon's flight ---------- */
-let DS = .16, mode = 'orbit', head = [-2.4, .5, -.2], dir = [1, -.1, 0], hist = [], phase = 0, up = [0, 1, 0], ringC = [0, 0], ringR = .5, speed = .4;
+let pt = [0, 0, 0], big = 1, bigT = 1, DS = .16, mode = 'orbit', head = [-2.4, .5, -.2], dir = [1, -.1, 0], hist = [], phase = 0, up = [0, 1, 0], ringC = [0, 0], ringR = .5, speed = .4;
 const C = {   // closed curves the head follows
   orbit: s => { const w = Math.min(asp * .86, 1.75), n = asp < .9; return [w * Math.cos(s), (n ? .30 : .10) + (n ? .52 : .58) * Math.sin(2 * s + .5), .55 * Math.sin(s)]; },
   swim: s => [asp * .92 * Math.sin(s), .85 * Math.sin(s * 1.62 + 1), -.35 + .3 * Math.cos(s)],
   near: s => { const n = asp < .9; return [(n ? 0 : asp * .24) + Math.min(asp * .70, .98) * Math.cos(s), (n ? .28 : .04) + .60 * Math.sin(s) * (1 + .25 * Math.sin(s * 2)), .5 * Math.sin(s + .6)]; },
+  play: () => pt,
   ring: s => [ringC[0] + ringR * Math.cos(-s), ringC[1] + ringR * .72 * Math.sin(-s), .16 * Math.sin(s)]
 };
 const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], len = a => Math.hypot(a[0], a[1], a[2]) || 1e-6, nrm = a => { const l = len(a); return [a[0] / l, a[1] / l, a[2] / l]; }, crs = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 const STEP = .016, mouse = [9, 9, 0], mt = [9, 9, 0]; let lastMove = -9;
 function fly(dt, t) {
-  const c = C[mode], look = mode === 'ring' ? .16 : .42; let n = 0; while (len(sub(c(phase), head)) < look && n++ < 60) phase += .02; if (n === 0 && len(sub(c(phase), head)) > 1.6) { let best = 9; for (let k = 0; k < 40; k++) { const s = phase + k * .157, d = len(sub(c(s), head)); if (d < best) { best = d; phase = s + .3; } } }
-  let tg = c(phase); if (mode !== 'ring' && t - lastMove < 2.5 && mt[0] < 8) { const k = mode === 'swim' ? .25 : .5; tg = [mix(tg[0], mt[0], k), mix(tg[1], mt[1], k), tg[2]]; }
-  let want = nrm(sub(tg, head)); const wob = mode === 'ring' ? .12 : .50, a = Math.sin(t * 2.0) * wob, ca = Math.cos(a), sa = Math.sin(a); want = [want[0] * ca - want[1] * sa, want[0] * sa + want[1] * ca, want[2]];
-  const k = 1 - Math.exp(-dt * (mode === 'ring' ? 5 : 2.6)); dir = nrm([mix(dir[0], want[0], k), mix(dir[1], want[1], k), mix(dir[2], want[2], k)]);
-  const v = speed * (mode === 'ring' ? (len(sub(c(phase), head)) > .34 ? 1.7 : .6) : mode === 'swim' ? .8 : 1) + (hist.length < 4 ? 2 : 0); head = [head[0] + dir[0] * v * dt, head[1] + dir[1] * v * dt, head[2] + dir[2] * v * dt];
-  const need = Math.ceil(LEN * .34 / STEP) + 4;
+  const pl = mode === 'play', far = pl ? len(sub(pt, head)) : 1;
+  const c = C[mode], look = mode === 'ring' ? .16 : .42; let n = 0; while (!pl && len(sub(c(phase), head)) < look && n++ < 60) phase += .02; if (!pl && n === 0 && len(sub(c(phase), head)) > 1.6) { let best = 9; for (let k = 0; k < 40; k++) { const s = phase + k * .157, d = len(sub(c(s), head)); if (d < best) { best = d; phase = s + .3; } } }
+  let tg = c(phase); if (mode !== 'ring' && !pl && t - lastMove < 2.5 && mt[0] < 8) { const k = mode === 'swim' ? .25 : .5; tg = [mix(tg[0], mt[0], k), mix(tg[1], mt[1], k), tg[2]]; }
+  let want = nrm(sub(tg, head)); const wob = pl ? .16 : mode === 'ring' ? .12 : .50, a = Math.sin(t * 2.0) * wob, ca = Math.cos(a), sa = Math.sin(a); want = [want[0] * ca - want[1] * sa, want[0] * sa + want[1] * ca, want[2]];
+  const k = 1 - Math.exp(-dt * (pl ? 5.5 : mode === 'ring' ? 5 : 2.6)); dir = nrm([mix(dir[0], want[0], k), mix(dir[1], want[1], k), mix(dir[2], want[2], k)]);
+  const v = pl ? .34 + .85 * ss(.05, .7, far) : speed * (mode === 'ring' ? (len(sub(c(phase), head)) > .34 ? 1.7 : .6) : mode === 'swim' ? .8 : 1) + (hist.length < 4 ? 2 : 0); head = [head[0] + dir[0] * v * dt, head[1] + dir[1] * v * dt, head[2] + dir[2] * v * dt];
+  const need = Math.ceil(LEN * .34 * 1.2 / STEP) + 4;
   while (hist.length === 0 || len(sub(head, hist[0])) >= STEP) { if (!hist.length) { hist.unshift(head.slice()); break; } const d = nrm(sub(head, hist[0])); hist.unshift([hist[0][0] + d[0] * STEP, hist[0][1] + d[1] * STEP, hist[0][2] + d[2] * STEP]); }
   if (hist.length > need) hist.length = need;
 }
 function spine(t) {
   const off = len(sub(head, hist[0])), at = s => { let f = (s - off) / STEP; if (f <= 0) return head; const i = Math.floor(f); if (i >= hist.length - 1) { const e = hist[hist.length - 1]; return e; } const k = f - i, a = hist[i], b = hist[i + 1]; return [mix(a[0], b[0], k), mix(a[1], b[1], k), mix(a[2], b[2], k)]; };
-  const L = LEN * DS, P = []; for (let i = 0; i < SPN; i++) P.push(at(i / (SPN - 1) * L));
+  const L = LEN * DS * big, P = []; for (let i = 0; i < SPN; i++) P.push(at(i / (SPN - 1) * L));
   let U = up; for (let i = 0; i < SPN; i++) {
     const a = P[Math.max(0, i - 2)], b = P[Math.min(SPN - 1, i + 2)]; let F = sub(a, b); F = len(F) < 1e-5 ? dir : nrm(F); if (i === 0) F = nrm([F[0] * .5 + dir[0] * .5, F[1] * .5 + dir[1] * .5, F[2] * .5 + dir[2] * .5]);
     if (i === 0) { let wup = [-F[1] * .8, Math.abs(F[0]) * .8 + .35, .42]; if (F[0] < 0) wup = [F[1] * .8, -F[0] * .8 + .35, .42]; const k = .05; U = up = nrm([mix(up[0], wup[0], k), mix(up[1], wup[1], k), mix(up[2], wup[2], k)]); }
@@ -206,8 +208,11 @@ const V4 = id => place[id] || [0, 0, 1, 0];
 const World = window.World = {
   shape(n, dur = 1.5) { const id = ID[n]; if (M > 0) { if (id === B) { next = null; return; } next = [id, dur]; return; } if (id === A) return; if (id === 4) grow = 0; if (id === 2 && len(sub(head, [0, 0, 0])) > 3) head = [-1.6, .3, 0]; B = id; M = 1e-4; mdur = dur; if (RM) { A = B; M = 0; grow = 1; draw(); } },
   mode(m, c, r) { if (c) { ringC = c; ringR = r; } if (m !== mode) { mode = m; let b = 9; for (let k = 0; k < 42; k++) { const s = k * .15, d = len(sub(C[m](s), head)); if (d < b) { b = d; phase = s; } } } },
+  ringAt(m, c, r) { ringC = c; ringR = r; },
   place(n, x, y, s, r) { placeT[ID[n]] = [x, y, s, r]; }, dim(v) { dimT = v; }, grow(v) { growT = v; }, tint(a) { tint.t = a; },
-  view: () => ({asp, vh}), now: () => clock, get state() { return {A, B, M, mode, head: head.slice(), fps}; }, kick() { speed = 1.1; },
+  view: () => ({asp, vh}), grow2(v) { bigT = v; }, playing: false,
+  steer(px, py) { pt = [(px / cv.clientWidth * 2 - 1) * asp, 1 - py / cv.clientHeight * 2, 0]; },
+  mouth() { const k = DS * .55, a = [head[0] + dir[0] * k, head[1] + dir[1] * k, head[2] + dir[2] * k], z = 3.4 / (3.4 - a[2]); return [(a[0] * z / asp + 1) / 2 * cv.clientWidth, (1 - a[1] * z) / 2 * cv.clientHeight, DS * .5 * z / 2 * cv.clientHeight]; }, now: () => clock, get state() { return {A, B, M, mode, head: head.slice(), fps}; }, kick() { speed = 1.1; },
   name(pts) { for (let i = 0; i < N; i++) { const k = (R() * (pts.length / 2) | 0) * 2; nP[i * 2] = (pts[k] + (R() - .5) * 1.1) / vh * 2 - asp; nP[i * 2 + 1] = 1 - (pts[k + 1] + (R() - .5) * 1.6) / vh * 2; } gl.bindBuffer(gl.ARRAY_BUFFER, bufs[7]); gl.bufferData(gl.ARRAY_BUFFER, nP, gl.STATIC_DRAW); },
   freeze(t) { frozen = t; }, step(dt) { tick(dt); draw(); }
 };
@@ -216,7 +221,7 @@ function tick(dt) {
   clock += dt; if (M > 0) { M += dt / mdur; if (M >= 1) { A = B; M = 0; if (next) { const n = next; next = null; const id = n[0]; if (id !== A) { if (id === 4) grow = 0; B = id; M = 1e-4; mdur = n[1]; } } } }
   const k = 1 - Math.exp(-dt * 3.2); dim += (dimT - dim) * k; grow += (growT - grow) * (1 - Math.exp(-dt * 1.3)); speed += (.42 - speed) * (1 - Math.exp(-dt * .9));
   for (const i of [3, 4]) for (let j = 0; j < 4; j++) place[i][j] += (placeT[i][j] - place[i][j]) * k; for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) tint.c[i][j] += (tint.t[i][j] - tint.c[i][j]) * k * .6;
-  for (let i = 0; i < 3; i++) mouse[i] += (mt[i] - mouse[i]) * (1 - Math.exp(-dt * 9)); { const g = {orbit: .215, swim: .17, near: .27, ring: ringR * .36}[mode] * (asp < .9 && mode !== 'ring' ? .66 : 1); DS += (g - DS) * (1 - Math.exp(-dt * 1.1)); } fly(dt, clock); spine(clock);
+  for (let i = 0; i < 3; i++) mouse[i] += ((i === 2 && mode === 'play' ? 0 : mt[i]) - mouse[i]) * (1 - Math.exp(-dt * 9)); { const g = {orbit: .215, swim: .17, near: .27, ring: ringR * .36, play: .165}[mode] * (asp < .9 && mode !== 'ring' ? (mode === 'play' ? .74 : .66) : 1); DS += (g - DS) * (1 - Math.exp(-dt * 1.1)); } big += (bigT - big) * (1 - Math.exp(-dt * 2)); fly(dt, clock); spine(clock);
 }
 function pass(p, f, tex, d) { gl.bindFramebuffer(gl.FRAMEBUFFER, f.f); gl.viewport(0, 0, f.w, f.h); gl.useProgram(p.p); gl.bindTexture(gl.TEXTURE_2D, tex.t); gl.uniform1i(p.u.t, 0); gl.uniform2f(p.u.d, d[0] / tex.w, d[1] / tex.h); gl.drawArrays(gl.TRIANGLES, 0, 3); }
 function draw() {
@@ -234,7 +239,7 @@ function loop(now) {
   tick(dt); draw();
 }
 if (matchMedia('(pointer:fine)').matches) { addEventListener('pointermove', e => { mt[0] = (e.clientX / innerWidth * 2 - 1) * asp; mt[1] = 1 - e.clientY / innerHeight * 2; mt[2] = 1; lastMove = clock; }, {passive: true}); document.addEventListener('mouseleave', () => { mt[2] = 0; }); }
-addEventListener('pointerdown', e => { mouse[0] = mt[0] = (e.clientX / innerWidth * 2 - 1) * asp; mouse[1] = mt[1] = 1 - e.clientY / innerHeight * 2; mouse[2] = 3; if (e.pointerType !== 'mouse') { mt[2] = 0; lastMove = clock; } }, {passive: true});
+addEventListener('pointerdown', e => { mouse[0] = mt[0] = (e.clientX / innerWidth * 2 - 1) * asp; mouse[1] = mt[1] = 1 - e.clientY / innerHeight * 2; mouse[2] = mode === 'play' ? 0 : 3; if (e.pointerType !== 'mouse') { mt[2] = 0; lastMove = clock; } }, {passive: true});
 cv.addEventListener('webglcontextlost', e => { e.preventDefault(); frozen = true; });
 size(); head = [-Math.min(asp * .86, 1.75), .2, 0]; for (let i = 0; i < 260; i++) tick(.03); clock = 0;
 if (RM) { grow = growT = 1; tick(.001); draw(); addEventListener('resize', draw); World.redraw = () => { for (let i = 0; i < 40; i++) tick(.05); draw(); }; } else requestAnimationFrame(loop);
