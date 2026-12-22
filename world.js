@@ -127,7 +127,7 @@ void frame(float u,out vec3 P,out vec3 F,out vec3 U){float f=clamp(u,0.,1.)*95.;
 float lit(vec3 n,float s){if(dot(n,n)<.01)return s*.55;float d=max(dot(n,normalize(vec3(-.45,.75,.55))),0.);float r=1.-abs(n.z);return s*(.09+1.05*d*sqrt(d)+.42*r*r*r)*smoothstep(-.08,.16,n.z);}
 mat3 ry(float a){float c=cos(a),s=sin(a);return mat3(c,0,-s,0,1,0,s,0,c);} mat3 rx(float a){float c=cos(a),s=sin(a);return mat3(1,0,0,0,c,s,0,-s,c);}
 void shape(int id,vec4 pl,out vec3 p,out float b,out vec3 c){
-  if(id==1){p=vec3(nP,0.);p.xy+=.004*sin(T*2.+rn.xy*40.);b=(.62+.7*rn.z)*${small ? '.34' : '.85'};c=mix(vec3(.62,1.,.86),vec3(1.,.93,.74),step(.8,rn.y));}
+  if(id==1){p=vec3(nP,0.);p.xy+=.004*sin(T*2.+rn.xy*40.);b=(.62+.7*rn.z)*${small ? '.13' : '.26'};c=mix(vec3(.62,1.,.86),vec3(1.,.93,.74),step(.8,rn.y));}
   else if(id==2){vec3 P,F,U;frame(dA.x,P,F,U);vec3 Rr=cross(U,F);vec3 o=dA.yzw;float sw=dK.x;
     float leg=step(.1,dA.x)*step(dA.x,.65)*step(o.y,-.09)*step(dK.y,3.5)*step(.3,abs(o.x)+abs(o.z));float st=sin(T*2.1+dA.x*17.+sign(o.x)*1.4);o.z+=leg*st*.13;
     o.x+=sw*(.16*sin(T*2.3-sw*3.2+rn.x*1.2));o.y+=sw*(.13*sin(T*1.8-sw*3.8+rn.y*1.4));
@@ -208,7 +208,7 @@ const World = window.World = {
   mode(m, c, r) { if (c) { ringC = c; ringR = r; } if (m !== mode) { mode = m; let b = 9; for (let k = 0; k < 42; k++) { const s = k * .15, d = len(sub(C[m](s), head)); if (d < b) { b = d; phase = s; } } } },
   place(n, x, y, s, r) { placeT[ID[n]] = [x, y, s, r]; }, dim(v) { dimT = v; }, grow(v) { growT = v; }, tint(a) { tint.t = a; },
   view: () => ({asp, vh}), now: () => clock, get state() { return {A, B, M, mode, head: head.slice(), fps}; }, kick() { speed = 1.1; },
-  name(pts) { for (let i = 0; i < N; i++) { const k = (R() * (pts.length / 2) | 0) * 2; nP[i * 2] = (pts[k] + (R() - .5) * 1.6) / vh * 2 - asp; nP[i * 2 + 1] = 1 - (pts[k + 1] + (R() - .5) * 1.6) / vh * 2; } gl.bindBuffer(gl.ARRAY_BUFFER, bufs[7]); gl.bufferData(gl.ARRAY_BUFFER, nP, gl.STATIC_DRAW); },
+  name(pts) { for (let i = 0; i < N; i++) { const k = (R() * (pts.length / 2) | 0) * 2; nP[i * 2] = (pts[k] + (R() - .5) * 1.1) / vh * 2 - asp; nP[i * 2 + 1] = 1 - (pts[k + 1] + (R() - .5) * 1.6) / vh * 2; } gl.bindBuffer(gl.ARRAY_BUFFER, bufs[7]); gl.bufferData(gl.ARRAY_BUFFER, nP, gl.STATIC_DRAW); },
   freeze(t) { frozen = t; }, step(dt) { tick(dt); draw(); }
 };
 let clock = 0, last = 0, fps = 60, slow = 0, frozen = false;
