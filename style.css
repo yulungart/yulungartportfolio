@@ -191,7 +191,7 @@ h1 span+span{margin-left:.36em}
 
 @media(max-width:899px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.mason{columns:2}.hero{grid-template-columns:1fr;align-content:end}.stats{grid-template-columns:repeat(4,minmax(0,1fr))}.abg,.shead,.pdfband{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:640px){
- body{font-size:16.5px}.brand span{display:none}.top{padding-block:8px;justify-content:space-between}.top nav{gap:15px}.top nav a{font-size:14.5px}.brand img{width:30px;height:30px}
+ body{font-size:16.5px}.brand span{display:none}.top{padding-block:8px;justify-content:space-between}.top nav{gap:15px}.top nav a{font-size:14.5px}.brand img{width:38px;height:38px}
  h1{font-size:min(33vw,23vh)}h1 span+span{margin-left:.12em}
  .gt h2{font-size:min(23vw,120px)}.gate{height:150lvh}
  .grid{gap:34px 14px}.card h3{font-size:25px;margin-top:12px}.card p{font-size:14.5px}
