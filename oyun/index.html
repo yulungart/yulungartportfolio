@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<title>Buradan Biri Geçmiş</title>
+<meta name="description" content="Sisli bir vadide uyanan Filiz'in altı bölümlük, sakin ve esrarengiz yolculuğu. Yesim Caglar'ın oyunu.">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="theme-color" content="#EEF4F0"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Biri Geçmiş"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta property="og:type" content="website"><meta property="og:title" content="Buradan Biri Geçmiş"><meta property="og:description" content="Sisli bir vadide uyanırsın. Biri sana yol açar ve kaybolur."><meta property="og:image" content="https://yulungart.github.io/yulungartportfolio/oyun/icons/paylas.jpg"><meta name="twitter:card" content="summary_large_image">
+<style>
+@font-face{font-family:Ov;src:url(fonts/alegreya-sans-latin-ext-400-normal.woff2);unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20C0}
+@font-face{font-family:Ov;src:url(fonts/alegreya-sans-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+0131,U+2000-206F}
+@font-face{font-family:Ov;font-style:italic;src:url(fonts/alegreya-sans-latin-ext-400-italic.woff2);unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20C0}
+@font-face{font-family:Ov;font-style:italic;src:url(fonts/alegreya-sans-latin-400-italic.woff2);unicode-range:U+0000-00FF,U+0131,U+2000-206F}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;background:#EEF4F0;color:#24406B;font-family:Ov,system-ui,sans-serif;overscroll-behavior:none}
+body{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#c{position:fixed;inset:0;width:100%;height:100%;touch-action:none;outline:none;cursor:pointer}
+#grain{position:fixed;inset:0;pointer-events:none;opacity:.5;mix-blend-mode:soft-light}
+.t{position:fixed;left:0;right:0;padding:0 28px;text-align:center;pointer-events:none;opacity:0;transition:opacity 1.1s ease;text-wrap:balance}
+.on{opacity:1}
+#say{top:15%;font-size:clamp(20px,2.5vmin + 9px,32px);line-height:1.35;font-style:italic;text-shadow:0 0 18px #ffffffd0,0 0 6px #ffffffa0}
+#say.l{color:#fff;text-shadow:0 0 16px #24406b90}
+#hint{left:50%;right:auto;translate:-50% 0;width:max-content;max-width:92vw;padding:8px 20px;border-radius:24px;background:#F8FBF9ee;bottom:calc(max(20px,env(safe-area-inset-bottom)) + 108px);font-size:clamp(18px,1.6vmin + 10px,23px);color:#24406B}
+#hint i{display:flex;gap:9px;justify-content:center;margin-top:7px}#hint b{width:9px;height:9px;border-radius:50%;border:1.5px solid #3FA77C}#hint b.f{background:#3FA77C}
+#act{position:fixed;left:50%;bottom:max(20px,env(safe-area-inset-bottom));width:92px;height:92px;margin-left:-46px;border-radius:50%;background:#F8FBF9f5;color:#24406B;font-size:20px;line-height:1.05;z-index:3;opacity:0;pointer-events:none;transition:opacity .6s,background .4s,color .4s;touch-action:none}
+#act.s{opacity:1;pointer-events:auto}#act.go{background:#2F7F5F;color:#fff}#act.hot{animation:hot 2.6s ease-in-out infinite}
+@keyframes hot{0%,100%{box-shadow:0 0 0 0 #ffffffc0}50%{box-shadow:0 0 0 15px #ffffff55}}
+@media(min-aspect-ratio:1/1){#hint{bottom:34px}#act{left:calc(50% + 250px);margin:0;bottom:16px}}
+@media(max-height:560px){#act{left:auto;right:22px;margin:0;width:82px;height:82px}#hint{bottom:12px;max-width:68vw}}
+#mid{white-space:pre-line;top:50%;transform:translateY(-50%);font-size:clamp(26px,4vmin + 10px,48px);line-height:1.3}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+button:focus-visible{outline:2px solid #3FA77C;outline-offset:4px;border-radius:20px}
+#ui{position:fixed;top:max(12px,env(safe-area-inset-top));right:14px;display:flex;gap:4px;z-index:5;opacity:.62}
+#ui button{width:44px;height:44px;display:grid;place-items:center}
+#ui svg{width:22px;height:22px;fill:none;stroke:#24406B;stroke-width:2;stroke-linecap:round}
+#panel,#end{position:fixed;inset:0;display:none;place-content:center;justify-items:center;gap:6px;z-index:4;background:#EEF4F0f2;text-align:center;padding:24px}
+#panel.s,#end.s{display:grid}
+#panel button,.ch{font-size:21px;padding:11px 26px;border-radius:26px}
+#panel button:hover,.ch:hover{background:#BFE3D5}
+#panel p{font-size:17px;margin-bottom:10px;max-width:34ch}
+#two{position:fixed;left:0;right:0;bottom:11%;display:none;justify-content:center;gap:20px;z-index:3}
+#two.s{display:flex}#two button{font-size:24px;padding:14px 38px;border-radius:34px;background:#ffffffc8;min-width:128px}
+#end{background:#F6FAF7}
+#list{font-size:clamp(30px,5vmin + 8px,46px);line-height:1.28;text-align:left;width:4.2em}
+#list b{font-weight:400;color:#3FA77C;transition:color 2s}
+#list span{transition:opacity 2.4s}#end.r #list span{opacity:.13}
+#fin{font-style:italic;font-size:22px;margin:22px 0 12px;opacity:0;transition:opacity 2s}#end.r #fin,#end.r #re{opacity:1}
+#re{opacity:0;transition:opacity 2s 1s;background:#BFE3D5}
+#cont{position:fixed;left:0;right:0;bottom:5%;text-align:center;z-index:3;display:none}#cont.s{display:block}#cont button{font-size:18px;padding:12px 24px;border-radius:26px}
+@media(prefers-reduced-motion:reduce){#act.hot{animation:none;outline:3px solid #fff}.t{transition-duration:.3s}}
+</style></head><body>
+<canvas id="c" tabindex="0" aria-label="Oyun alanı. Dokununca Filiz yürür. Klavyede oklar yürütür, boşluk tuşu alttaki düğmedir."></canvas>
+<div id="grain"></div>
+<div id="say" class="t" aria-live="polite"></div><div id="mid" class="t" aria-live="polite"></div><div id="hint" class="t" aria-live="polite"></div>
+<button id="act"></button><div id="ui"><button id="snd" aria-label="Sesi aç veya kapat"><svg viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6L8 10z"/><path id="wv" d="M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/></svg></button><button id="mn" aria-label="Bölümler"><svg viewBox="0 0 24 24"><path d="M5 8h14M5 12h14M5 16h14"/></svg></button></div>
+<div id="panel"></div><div id="two"><button id="uyan">Uyan</button><button id="kal">Kal</button></div>
+<div id="cont"><button id="cb">Kaldığın yerden devam et</button></div>
+<div id="end"><div id="list"></div><p id="fin">Buradan sen geçtin.</p><button id="re" class="ch">Yeniden</button></div>
+<script src="audio.js"></script><script src="meta.js"></script><script src="game.js"></script><script src="chapters.js"></script>
+<script>if('serviceWorker' in navigator&&location.protocol=='https:'||location.hostname=='127.0.0.1')navigator.serviceWorker&&navigator.serviceWorker.register('sw.js').catch(()=>{})</script>
+</body></html>
