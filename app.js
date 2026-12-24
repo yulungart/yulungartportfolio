@@ -104,9 +104,11 @@ $$('.chap').forEach((el, ci) => {
 watch(document);
 
 /* ---------- other ---------- */
-const lbs = {art: ART.map(a => ({n: a[0], t: a[1], c: a[2]})), ai: AI.map(a => ({n: a[0], t: a[1], c: a[2]})), hand: HANDPIC.map(a => ({n: a[0], t: a[1], c: a[2]}))};
+const lbs = {art: ART.map(a => ({n: a[0], t: a[1], c: a[2]})), ai: AI.map(a => ({n: a[0], t: a[1], c: a[2]})), cast: GAME.map(a => ({n: `game/${a[0]}-sheet`, t: a[1], c: a[3]})), shot: SHOTS.map(a => ({n: a[0], t: a[1], c: a[2]})), hand: HANDPIC.map(a => ({n: a[0], t: a[1], c: a[2]}))};
 const tile = (a, i, k) => `<button class="tile" data-k="${k}" data-i="${i}"><span class="im">${pic(a[0])}</span><h4>${esc(a[1])}</h4><p>${esc(a[2])}</p></button>`;
 $('#oArt').innerHTML = ART.map((a, i) => tile(a, i, 'art')).join(''); $('#oAi').innerHTML = AI.map((a, i) => tile(a, i, 'ai')).join('');
+$('#cast').innerHTML = GAME.map((a, i) => `<button class="chr" data-k="cast" data-i="${i}"><span class="im">${pic('game/' + a[0])}</span><h4>${esc(a[1])}</h4><p>${esc(a[2])}</p></button>`).join('');
+$('#shots').innerHTML = SHOTS.map((a, i) => `<button data-k="shot" data-i="${i}" aria-label="Enlarge: ${esc(a[1])}">${pic(a[0], {alt: a[1]})}<span>${esc(a[2])}</span></button>`).join('');
 $('#ylpics').innerHTML = HANDPIC.map((a, i) => `<button data-k="hand" data-i="${i}" aria-label="Enlarge: ${esc(a[1])}">${pic(a[0], {alt: a[1], full: !i})}</button>`).join('');
 $('#oList').innerHTML = OL.map(o => `<a href="${o[3]}" target="_blank" rel="noopener"><b>${esc(o[0])}</b><span>${esc(o[1])}</span><i>${esc(o[2].replace(' ↗', ''))}</i></a>`).join('');
 document.addEventListener('click', e => { const b = e.target.closest('main [data-k]'); b && openLB(lbs[b.dataset.k], +b.dataset.i); });
