@@ -3,9 +3,9 @@ const TAU = Math.PI * 2, lerp = (a, b, t) => a + (b - a) * t, cl = (v, a = 0, b 
 const LACI = '#24406B', BAKIR = '#C9804F', YESIM = '#3FA77C', GUN = '#F6DFA4';
 const rgba = (h, a) => `rgba(${[1, 3, 5].map(i => parseInt(h.substr(i, 2), 16))},${a})`;
 // genişlik, yükseklik, tutma noktası x, y
-const OLCU = { fbody: [60, 76, 30, 96], leaf1: [110, 90, 55, 82], radio: [140, 220, 64, 244], mercan: [260, 350, 130, 336], fpink: [34, 34, 17, 17], fwhite: [34, 34, 17, 17], stone1: [40, 40, 20, 20], ridge: [1260, 520, 610, 170],
-  ring2: [960, 960, 480, 480], yapA: [30, 60, 15, 30], yapB: [30, 60, 15, 30], rhead: [900, 800, 330, 400], bighead: [1700, 1100, 850, 550], iris: [540, 540, 270, 270], n_clock: [110, 170, 55, 186], n_lamp: [90, 200, 45, 190], n_key: [100, 180, 46, 170], n_cloud: [120, 170, 56, 162], n_bowl: [120, 160, 60, 150], n_moon: [110, 180, 48, 170] };
-const RES = {}, yukle = Promise.all(Object.keys(OLCU).map(n => new Promise(r => { const i = new Image(); i.onload = () => { RES[n] = i; r(); }; i.onerror = r; i.src = 'img/' + n + '.webp'; })));
+const OLCU = { fpink: [34, 34, 17, 17], fwhite: [34, 34, 17, 17], stone1: [40, 40, 20, 20], ridge: [1260, 520, 610, 170],
+  ring2: [960, 960, 480, 480], yapA: [30, 60, 15, 30], yapB: [30, 60, 15, 30], rhead: [900, 800, 330, 400], bighead: [1700, 1100, 850, 550], iris: [540, 540, 270, 270], n_clock: [110, 170, 55, 186] };
+const RES = {}, yukle = Promise.all([...Object.keys(OLCU), 'yesu', 'yesu2', 'iltes', 'iltes2', 'yesu_k', 'yesu2_k', 'yesu_g', 'yesu2_g', 'yesu_g_k', 'yesu2_g_k', 'iltes_k', 'iltes2_k', 'yesu_l', 'yesu_r', 'iltes_l', 'iltes_r'].map(n => new Promise(r => { const i = new Image(); i.onload = () => { RES[n] = i; r(); }; i.onerror = r; i.src = 'img/' + n + '.webp'; })));
 let cx, T = 0;
 function im(n, x, y, s = 1, o = {}) { const i = RES[n], m = OLCU[n]; if (!i) return; cx.save(); if (o.a != null) cx.globalAlpha *= o.a; cx.translate(x, y); if (o.r) cx.rotate(o.r); cx.scale(s * (o.f || 1), s * (o.sy || 1)); cx.drawImage(i, -m[2], -m[3], m[0], m[1]); cx.restore(); }
 function cizgi(p, w, c) { cx.strokeStyle = c; cx.lineWidth = w; cx.lineCap = cx.lineJoin = 'round'; cx.beginPath(); cx.moveTo(p[0], p[1]); p.length == 6 ? cx.quadraticCurveTo(p[2], p[3], p[4], p[5]) : cx.lineTo(p[2], p[3]); cx.stroke(); }
@@ -13,28 +13,22 @@ function nokta(x, y, r, c) { cx.fillStyle = c; cx.beginPath(); cx.arc(x, y, r, 0
 function parla(x, y, r, c, a) { if (a <= 0) return; const g = cx.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, rgba(c, a)); g.addColorStop(.45, rgba(c, a * .45)); g.addColorStop(1, rgba(c, 0)); cx.fillStyle = g; cx.fillRect(x - r, y - r, r * 2, r * 2); }
 function kutu(x, y, w, h, r, c) { cx.fillStyle = c; cx.beginPath(); cx.roundRect(x, y, w, h, r); cx.fill(); }
 
-// ---- karakterler. takim f: suyu sever. takim l: ateşi sever.
+// ---- karakterler: Yeşim'in çizimlerinden kesildi. f: Yesu, suyu sever. l: İlteş, ateşi sever.
+// k: resmin sol üst köşesi, b: bacakların kalça noktası (özgün çizimin koordinatları), o: ayakların ortası
+const TIP = { yesu: { k: [60, 170], o: [342, 884], b: { l: [300, 800], r: [357, 800] } }, iltes: { k: [527, 60], o: [722, 886], b: { l: [669, 840], r: [768, 832] } } };
 const KISI = {
-  filiz: { ad: 'Filiz', in: 'Filiz’in', e: 'Filiz’e', son: 'Filiz ateşte soldu.', r: 'fbody', s: .56, bacak: LACI },
-  bulut: { ad: 'Bulut', in: 'Bulut’un', e: 'Bulut’a', son: 'Bulut ateşte uçup gitti.', r: 'n_cloud', s: .4, bacak: '#C9A24E' },
-  mercan: { ad: 'Mercan', in: 'Mercan’ın', e: 'Mercan’a', son: 'Mercan ateşte kurudu.', r: 'mercan', s: .225, bacak: '#4FA9A6' },
-  kase: { ad: 'Kâse', in: 'Kâse’nin', e: 'Kâse’ye', son: 'Kâse’nin suyu ateşte bitti.', r: 'n_bowl', s: .42, bacak: '#B9584A' },
-  fener: { ad: 'Fener', in: 'Fener’in', e: 'Fener’e', son: 'Fener suda söndü.', r: 'n_lamp', s: .36, bacak: LACI },
-  radyo: { ad: 'Radyo', in: 'Radyo’nun', e: 'Radyo’ya', son: 'Radyo suda sustu.', r: 'radio', s: .33, dy: 40, bacak: LACI },
-  ay: { ad: 'Ay', in: 'Ay’ın', e: 'Ay’a', son: 'Ay suda karardı.', r: 'n_moon', s: .39, bacak: LACI },
-  anahtar: { ad: 'Anahtar', in: 'Anahtar’ın', e: 'Anahtar’a', son: 'Anahtar suda paslandı.', r: 'n_key', s: .39, bacak: '#6A56A0' }
+  yesu: { ad: 'Yesu', in: 'Yesu’nun', e: 'Yesu’ya', son: 'Yesu ateşe değdi.', tip: 'yesu', hal: 'Şallı Yesu' }, yesu2: { ad: 'Yesu', in: 'Yesu’nun', e: 'Yesu’ya', son: 'Yesu ateşe değdi.', tip: 'yesu', hal: 'Şalsız Yesu' },
+  iltes: { ad: 'İlteş', in: 'İlteş’in', e: 'İlteş’e', son: 'İlteş suya değdi.', tip: 'iltes', hal: 'Şallı İlteş' }, iltes2: { ad: 'İlteş', in: 'İlteş’in', e: 'İlteş’e', son: 'İlteş suya değdi.', tip: 'iltes', hal: 'Şalsız İlteş' }
 };
-const TAKIM = { f: ['filiz', 'bulut', 'mercan', 'kase'], l: ['fener', 'radyo', 'ay', 'anahtar'] }, TRENK = { f: '#4CC3DE', l: '#F58A45' };
-// p: x, y, dir, ph (adım), vx, yer, vy, ezik
+const TAKIM = { f: ['yesu', 'yesu2'], l: ['iltes', 'iltes2'] }, TRENK = { f: '#4CC3DE', l: '#F58A45' }, BOY = .122;
+// p: x, y, dir, ph (adım), vx, yer, vy, ezik. o.buyuk: başlangıç ekranı için keskin resim
 function karakter(id, p, o = {}) {
-  const k = KISI[id], yur = p.yer === 0 ? 0 : Math.min(1, Math.abs(p.vx || 0) / 110), sw = Math.sin(p.ph || 0) * yur, hop = Math.abs(Math.cos(p.ph || 0)) * yur * 2.6, hava = p.yer === 0;
+  const k = KISI[id], q = TIP[k.tip], hava = p.yer === 0, yur = hava ? 0 : Math.min(1, Math.abs(p.vx || 0) / 110), sw = Math.sin(p.ph || 0) * yur, hop = Math.abs(Math.cos(p.ph || 0)) * yur * 2.6;
   cx.save(); cx.translate(p.x, p.y); if (o.s) cx.scale(o.s, o.s); if (o.a != null) cx.globalAlpha *= o.a;
-  if (o.isik) parla(0, -34, 48, '#FFE2A0', .6);
-  const esn = hava ? cl(-(p.vy || 0) / 4200, -.09, .13) : (Math.sin(T * 2.2) * .012); cx.scale((p.dir || 1) * (1 - esn), 1 + esn); cx.rotate(sw * .03 + (o.egik || 0));
-  if (hava) { cizgi([-6, -13, -8, -6, -12, -3], 6, k.bacak); cizgi([6, -13, 9, -9, 11, -6], 6, k.bacak); } else { cizgi([-6, -13, -6 + sw * 9, -2.5 - Math.max(0, -Math.cos(p.ph || 0)) * yur * 5], 6, k.bacak); cizgi([6, -13, 6 - sw * 9, -2.5 - Math.max(0, Math.cos(p.ph || 0)) * yur * 5], 6, k.bacak); }
-  cx.translate(0, -hop);
-  if (id == 'filiz') { im('leaf1', 0, -47 + (p.ezik || 0) * 6, .5, { r: Math.sin(T * 2) * .04 - (p.vx || 0) * (p.dir || 1) * .0009, sy: 1 - (p.ezik || 0) * .55 }); im('fbody', 0, 1, k.s); }
-  else im(k.r, 0, -8 + (k.dy || 0) * k.s, k.s, { sy: 1 - (p.ezik || 0) * .06 });
+  if (o.isik) parla(0, -42, 48, '#FFE2A0', .6);
+  const esn = hava ? cl(-(p.vy || 0) / 4200, -.09, .13) : Math.sin(T * 2.2) * .01 - (p.ezik || 0) * .05; cx.scale((p.dir || 1) * (1 - esn), 1 + esn); cx.rotate(sw * .035 + (o.egik || 0)); cx.translate(0, -hop); cx.scale(BOY, BOY); cx.translate(-q.o[0], -q.o[1]);
+  for (const t of ['l', 'r']) { const i = RES[q == TIP.yesu ? 'yesu_' + t : 'iltes_' + t], b = q.b[t], y = t == 'l' ? 1 : -1; cx.save(); cx.translate(b[0], b[1] - (hava ? 16 : Math.max(0, y * Math.cos(p.ph || 0)) * yur * 14)); cx.rotate(hava ? y * .3 : y * sw * .5); cx.drawImage(i, -50, -20); cx.restore(); }
+  const ad = k.tip == 'yesu' && (hava && p.vy < 0 || p.kapida > 0) ? id + '_g' : id, g = RES[o.buyuk ? ad : ad + '_k'], z = o.buyuk ? 1 : 2.5; cx.imageSmoothingQuality = 'high'; cx.drawImage(g, q.k[0], q.k[1], g.width * z, g.height * z);
   cx.restore();
 }
 
@@ -119,5 +113,5 @@ function halka(t, w, h, a, b) {
   parla(0, 0, 1.7, '#A9C4F2', .35); cx.drawImage(RES.ring2, -1.4, -1.4, 2.8, 2.8);
   cx.save(); const k = H0 + HT; cx.translate(Math.cos(k), Math.sin(k)); cx.rotate(k + Math.PI / 2 + .27); cx.scale(.00118, .00118); im('rhead', 0, 0, 1); const e = ss(5, 6.4, t); for (const f of [1, -1]) { cx.save(); cx.translate(96, 82 * f); cx.rotate(-Math.PI / 2); goz(0, 0, 74, e); cx.restore(); } cx.restore();
   // iki yolcu, sırtının üstünde
-  [[a, -1.7], [b, -1.6]].forEach(([id, q]) => { cx.save(); cx.rotate(q + Math.PI / 2); cx.translate(0, -1.09); cx.scale(.0021, .0021); karakter(id, { x: 0, y: 0, dir: 1, ph: T * 9, vx: 150, yer: 1 }); cx.restore(); }); cx.restore();
+  [[a, -1.7], [b, -1.6]].forEach(([id, q]) => { cx.save(); cx.rotate(q + Math.PI / 2); cx.translate(0, -1.09); cx.scale(.0024, .0024); karakter(id, { x: 0, y: 0, dir: 1, ph: T * 9, vx: 150, yer: 1 }); cx.restore(); }); cx.restore();
 }

@@ -1,7 +1,10 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8">
-<title>Buradan İki Kişi Geçmiş</title>
-<meta name="claude:search" content="İki kişilik, engelli bir platform oyunu. Oyuncular başta birer karakter seçer: biri suyu, öteki ateşi geçebilir. Düğmeler, asansörler, sis taşları ve üfleyen bir ejderhayla üç bölümü birlikte bitirirler. Ateş ve Su (Fireboy and Watergirl) tarzında, aynı klavyede ya da telefonda oynanır.">
+<title>Yesu ve İlteş</title>
+<meta name="claude:search" content="İki kişilik, engelli bir platform oyunu. Yesu suyu, İlteş ateşi geçebilir; oyuncular başta kimin kimi oynayacağını seçer. Düğmeler, asansörler, sis taşları ve üfleyen bir ejderhayla üç bölümü birlikte bitirirler. Ateş ve Su (Fireboy and Watergirl) tarzında, aynı klavyede ya da telefonda oynanır.">
+<meta name="description" content="Yesu suyu, İlteş ateşi geçer. İki kişilik, engelli bir oyun.">
+<meta property="og:type" content="website"><meta property="og:title" content="Yesu ve İlteş"><meta property="og:description" content="Yesu suyu, İlteş ateşi geçer. İki kişilik, engelli bir oyun."><meta property="og:url" content="https://yulungart.github.io/yulungartportfolio/yesu-ve-iltes/"><meta property="og:image" content="https://yulungart.github.io/yulungartportfolio/yesu-ve-iltes/img/paylas.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/simge.png"><link rel="apple-touch-icon" href="img/simge.png">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <style>
 @font-face{font-family:Ov;src:url(fonts/alegreya-sans-latin-ext-400-normal.woff2);unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20C0}
@@ -22,9 +25,10 @@ button:focus-visible{outline:3px solid #FFE08A;outline-offset:3px}
 #sure{font-variant-numeric:tabular-nums;min-width:3em}.yp{display:inline-flex;align-items:center;gap:5px}.yp img{height:24px}
 /* başlangıç: ekranın yarısı su, yarısı ateş */
 #bas{position:fixed;inset:0;display:grid;grid-template:1fr/1fr 1fr;color:#fff;overflow:auto}
-.yan{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:clamp(92px,21vh,190px) 14px clamp(98px,17vh,130px);gap:clamp(4px,1.2vh,12px);text-align:center;min-height:100%}
+.yan{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:clamp(92px,16vh,190px) 14px clamp(98px,17vh,130px);gap:clamp(4px,1.2vh,12px);text-align:center;min-height:100%}
 .yan.f{background:radial-gradient(circle at 50% 46%,#2F9DB8,var(--su) 62%)}.yan.l{background:radial-gradient(circle at 50% 46%,#E27F4C,var(--ates) 62%)}
-.yan canvas.b{width:min(34vh,40vw,300px);aspect-ratio:1}.yan h2{font-weight:400;font-size:clamp(26px,5vmin,42px);line-height:1}.yan p{font-size:clamp(16px,2.4vmin,20px);max-width:24ch}
+.yan canvas.b{width:min(41vh,42vw,380px);aspect-ratio:1}.yan h2{font-weight:400;font-size:clamp(26px,5vmin,42px);line-height:1}.yan p{font-size:clamp(16px,2.4vmin,20px);max-width:24ch}
+.oy{padding:3px 14px;border-radius:18px;background:#14304Acc;font-size:17px}#takas{position:fixed;left:50%;top:max(17vh,74px);translate:-50% 0;min-height:44px;padding:8px 20px;border-radius:26px;background:#FFF6DF;color:var(--laci);box-shadow:0 3px 0 #0003}
 .sec{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}.sec button{width:clamp(56px,9vmin,76px);aspect-ratio:1;border-radius:20px;background:#ffffff24;padding:2px}.sec button canvas{width:100%;height:100%;display:block;pointer-events:none}.sec button[aria-pressed=true]{background:#FFF6DF;box-shadow:0 0 0 4px #ffffff66}
 .tus{display:flex;gap:5px;justify-content:center;min-height:32px;align-items:center}.tus kbd{font:inherit;font-size:17px;min-width:32px;padding:3px 7px;border-radius:8px;background:#FFF6DF;color:var(--laci);box-shadow:0 3px 0 #00000038}
 #ad{position:fixed;top:clamp(10px,3.6vh,36px);left:0;right:0;text-align:center;color:#fff;padding:0 16px;pointer-events:none}#ad h1{font-weight:400;font-style:italic;font-size:clamp(30px,6.6vmin,60px);line-height:1.05;text-wrap:balance}#ad p{font-size:clamp(17px,2.6vmin,22px);margin-top:4px}
@@ -40,8 +44,8 @@ button:focus-visible{outline:3px solid #FFE08A;outline-offset:3px}
 .ped{grid-template:"z z" 1.1fr "a d" 1fr/1fr 1fr}.ped .z{grid-area:z}.ped .a{grid-area:a}.ped .d{grid-area:d}#degis{position:fixed;border-radius:24px;background:#FFD873;color:#3B2A14;font-size:17px;padding:4px 14px;min-height:48px}
 body.tek .ped{box-shadow:none}
 body.dokun .tus{display:none}
-@media(max-height:480px){#ad p{display:none}.yan{padding:52px 10px 72px}.yan canvas.b{width:24vh}.yan h2{font-size:22px}.sec button{width:52px;border-radius:15px}.yan p{font-size:16px;max-width:none}.ana{padding:8px 32px;font-size:21px}}
-@media(max-width:520px){.sec{display:grid;grid-template-columns:56px 56px}.tus kbd{min-width:27px;padding:3px 4px}.yan{padding-bottom:150px}}
+@media(max-height:480px){#takas{top:52px;min-height:40px;padding:4px 16px}.oy{font-size:16px;padding:1px 12px}#ad p{display:none}.yan{padding:50px 10px 68px}.yan canvas.b{width:29vh}.yan h2{font-size:22px}.sec button{width:52px;border-radius:15px}.yan p{font-size:16px;max-width:none}.ana{padding:8px 32px;font-size:21px}}
+@media(max-width:520px){.sec button{width:62px}.tus kbd{min-width:27px;padding:3px 4px}.yan{padding-bottom:150px}}
 @media(prefers-reduced-motion:reduce){*{transition-duration:.01s!important}}
 </style></head><body>
 <div id="sahne"><canvas id="c" aria-label="Oyun alanı"></canvas></div>
@@ -50,10 +54,10 @@ body.dokun .tus{display:none}
 <div id="ipucu" aria-live="polite"></div>
 <div id="pedler"></div><button id="degis" hidden></button>
 <div id="bas">
-<section class="yan f"><canvas class="b" id="bf" width="600" height="600"></canvas><h2 id="nf"></h2><p>Suyu sever, ateşe giremez.</p><div class="sec" id="sf" role="group" aria-label="1. oyuncunun karakteri"></div><div class="tus" id="tf"></div></section>
-<section class="yan l"><canvas class="b" id="bl" width="600" height="600"></canvas><h2 id="nl"></h2><p>Ateşi sever, suya giremez.</p><div class="sec" id="sl" role="group" aria-label="2. oyuncunun karakteri"></div><div class="tus" id="tl"></div></section>
-<header id="ad"><h1>Buradan İki Kişi Geçmiş</h1><p>Karakterini seç. Bu yol tek başına geçilmez.</p></header>
-<div id="alt"><div class="mod" role="group" aria-label="Kaç kişi"><button id="m2">İki kişi</button><button id="m1">Tek kişi</button></div><button class="ana" id="basla">Başla</button></div></div>
+<section class="yan f"><canvas class="b" id="bf" width="600" height="600"></canvas><span class="oy" id="of"></span><h2>Yesu</h2><p>Suyu sever, ateşe giremez.</p><div class="sec" id="sf" role="group" aria-label="Yesu’nun görünüşü"></div><div class="tus" id="tf"></div></section>
+<section class="yan l"><canvas class="b" id="bl" width="600" height="600"></canvas><span class="oy" id="ol"></span><h2>İlteş</h2><p>Ateşi sever, suya giremez.</p><div class="sec" id="sl" role="group" aria-label="İlteş’in görünüşü"></div><div class="tus" id="tl"></div></section>
+<header id="ad"><h1>Yesu ve İlteş</h1><p>Kim kimi oynayacak? Seçin, birlikte geçin.</p></header>
+<button id="takas">Yer değiştir</button><div id="alt"><div class="mod" role="group" aria-label="Kaç kişi"><button id="m2">İki kişi</button><button id="m1">Tek kişi</button></div><button class="ana" id="basla">Başla</button></div></div>
 <div id="kart" hidden><div role="dialog" aria-live="polite"></div></div>
 <div id="son" hidden><p></p><div id="biz"></div><div class="sira" hidden><button class="ana" id="s-bas">Baştan oyna</button><button class="ikinci" id="s-ana">Ana ekran</button></div></div>
 <script src="core.js"></script><script src="ses.js"></script><script src="cizim.js"></script><script src="oyun.js"></script>
