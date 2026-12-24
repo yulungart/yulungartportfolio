@@ -60,7 +60,7 @@ function isik(x,y,c='#FFF6DC',a=.16){cx.save();cx.translate(x,y);for(let i=0;i<6
 function toz(n=16,c='#FFF8DE'){for(let i=0;i<n;i++){const X=((i*197.3+T*(5+i%5*3)-camX*.5)%(VW+60)+VW+60)%(VW+60)-30+camX,Y=camY+VH*(.18+.56*((i*.618)%1))+Math.sin(T*.5+i)*18;glow(X,Y,5+i%4*2.4,c,.4+.4*Math.sin(T*.8+i*1.7))}}
 function kuslar(y=.2){for(let i=0;i<4;i++){const u=(T*.012+i*.045)%1.25,X=camX+VW*(1.1-u*1.15)+(i%2)*26,Y=camY+VH*y+i*13+Math.sin(T*.4+i)*7,f=Math.sin(T*3+i)*5;line([X-11,Y-f,X-5,Y-4,X,Y],2,'#ffffffd0');line([X,Y,X+5,Y-4,X+11,Y-f],2,'#ffffffd0')}}
 // ---- Filiz
-function filiz(p,o={}){const s=(o.s||1.12),x=p.x,y=p.y,w=Math.min(1,Math.abs(p.v||0)/90),sw=Math.sin(p.ph||0)*w,b=(B-.5)*2;cx.save();cx.globalAlpha*=o.a==null?1:o.a;if(!o.ns&&!(p.lie>.5)&&!(ch==2&&x>RX[0]&&x<RX[1]))golge(x,y,34*s,.22);cx.translate(x,y+(p.sit||0)*24*s);if(p.lie)cx.translate(-20*p.lie,-10*p.lie);cx.rotate((p.lie||0)*-1.38);cx.scale(s*p.dir,s);const bob=-Math.abs(Math.cos(p.ph||0))*w*3.2;
+function filiz(p,o={}){const s=(o.s||1.12),x=p.x,y=p.y,w=Math.min(1,Math.abs(p.v||0)/90),sw=Math.sin(p.ph||0)*w,b=(B-.5)*2;cx.save();cx.globalAlpha*=o.a==null?1:o.a;if(!o.ns&&!(ch==2&&x>RX[0]&&x<RX[1]))golge(x-52*(p.lie||0)*s,y,(34+30*(p.lie||0))*s,.22);cx.translate(x,y+(p.sit||0)*24*s);if(p.lie)cx.translate(-20*p.lie,-10*p.lie);cx.rotate((p.lie||0)*-1.38);cx.scale(s*p.dir,s);const bob=-Math.abs(Math.cos(p.ph||0))*w*3.2;
  if(p.sit>.5){line([-6,-30,8,-34,22,-26],10,LEG);line([4,-30,18,-34,32,-26],10,LEG)}else if(p.cloak>.5){}else{line([-8,-34+bob,-9+sw*8,-16,-11+sw*17,-3-Math.max(0,-Math.cos(p.ph||0))*w*6],10.5,LEG);line([8,-34+bob,9-sw*8,-16,11-sw*17,-3-Math.max(0,Math.cos(p.ph||0))*w*6],10.5,LEG)}
  cx.translate(0,bob+b*.7);
  if(!(p.cloak>.5)){const Y=p.yap;if(Y)yapraklar();im('leaf'+(Y?1:cl(p.leaf||1,1,6)),0,-84,1+(p.gs||0)+Math.sin(cl(p.pop||0)*Math.PI)*.28,{r:Math.sin(T*1.3)*.035-(p.v||0)*p.dir*.0006,a:p.cloak>.5?0:1})}
@@ -85,28 +85,28 @@ function step(dt){T+=dt;steps++;const u=(T%10);B=u<4?ss(0,4,u):1-ss(4,10,u);
 function draw(){cx.setTransform(dpr*vs,0,0,dpr*vs,0,0);cx.translate(-camX,-camY);if(C){if(YP.z>.01&&(P.vis||ch>11)&&ch!=8){const z=1+YP.z*(ch==12?.12:.2),[a,b]=YP.hub();cx.translate(a,b+40);cx.scale(z,z);cx.translate(-a,-b-40)}C.draw();YP.draw();V.draw()}cx.setTransform(1,0,0,1,0,0);if(fade>.003){cx.fillStyle=rg(C&&C.fadeC||'#F8FBF9',fade);cx.fillRect(0,0,cv.width,cv.height)}}
 let last=0,paused=false;function loop(t){requestAnimationFrame(loop);const dt=Math.min(.05,(t-last)/1000||0);last=t;if(window.__stop)return;if(!paused)step(dt);draw()}
 const CH=[],AD=i=>NAMES[i]||'';const NAMES=['Sis','Eşik','Nehir','Dans','İz','Nefes'];
-function go(i){ch=i;V.on=0;V.seen={};V.hap=0;BR=1;YP.u=null;YP.p=-9;document.body.classList.remove('film','baslik');$('yap').classList.toggle('s',i>=0&&i<6||i==12||i==13);YP.sayac();txt.mid=txt.say=1e9;P.gone=0;P.gs=0;Snd.hush(0);q=[];chunks={};tiles={};hint('');say('');mid('');$('say').classList.remove('l');twoOff();$('end').classList.remove('s','r');$('cont').classList.remove('s');
+function go(i){ch=i;V.on=0;V.seen={};V.hap=0;BR=1;YP.u=null;YP.p=-9;document.body.classList.remove('film','baslik');$('mid').classList.remove('ust','yol');$('yap').classList.toggle('s',i>=0&&i<6||i==12||i==13);YP.sayac();txt.mid=txt.say=1e9;P.gone=0;P.gs=0;Snd.hush(0);q=[];chunks={};tiles={};hint('');say('');mid('');$('say').classList.remove('l');twoOff();$('end').classList.remove('s','r');$('cont').classList.remove('s');
  Object.assign(P,{v:0,dir:1,target:null,lock:0,sit:0,lie:0,vis:1,arm:0,wave:0,cloak:0,min:40,max:1e9,sp:155,yap:1,leaf:1});inp.hold=0;inp.down=false;inp.idle=0;snd={breath:.5,water:0,stat:0,music:true};
- P.tas2=P.ip=0;C=CH[i<0?6:i];if(i>6)P.stone=0;if(i==0)P.stone=1;C.age=0;inp.latch=0;document.body.classList.toggle('gece',!!C.gece);if(i>=0&&i<6){if(i==0){mem.g={};mem.yl={};mem.tas={};YP.sayac()}mem.ch=i;mem.open=Math.max(mem.open,i);save()}C.init();fade=1;fadeTo=0;fadeK=.55;if(i>=0&&!C.noTitle)mid(AD(i),3.2)}
+ P.tas2=P.ip=0;if(i==-1){mem.yl={};mem.g={};mem.tas={}}C=CH[i<0?6:i];if(i>6)P.stone=0;if(i==0)P.stone=1;C.age=0;inp.latch=0;document.body.classList.toggle('gece',!!C.gece);if(i>=0&&i<6){if(i==0){mem.g={};mem.yl={};mem.tas={};YP.sayac()}mem.ch=i;mem.open=Math.max(mem.open,i);save()}C.init();fade=1;fadeTo=0;fadeK=.55;if(i>=0&&!C.noTitle)mid(AD(i),3.2)}
 // ---- yol karakterleri: her biri bölümün mesajını taşır
 const NP={
 clock:{a:'Yavaşlat',b:'Yanında koş',s1:'“Geç kaldım, geç kaldım!”',s2:'“Durmak ne güzelmiş.”',s3:'“Koştuk, koştuk. Nereye vardık?”'},
 lamp:{a:'Kıs',b:'Parlat',s1:'“O kadar parlıyorum ki kimse yüzümü göremiyor.”',s2:'“Az ışık da yetiyormuş. Şimdi seni görüyorum.”',s3:'“Her yer bembeyaz oldu!”'},
 seed:{a:'İpi al',b:'İpsiz git',s1:'“Kapının ardında küçük biri kayboldu.”',s2:'“İp sana yolu gösterir.”',s3:'“Işıklara dikkat et.”'},
-key:{a:'Birlikte yürü',b:'Bir anahtar dene',s1:'“Hiçbir anahtar açmıyor.”',s2:'“Beraber bekleriz.”',s3:'“O da açmadı. Yoruldum.”'},
+key:{a:'Birlikte yürü',b:'Bir anahtar dene',s1:'“Hiçbir anahtar açmıyor.”',s2:'“Hadi, yürüyelim.”',s3:'“Bu da açmadı. Yoruldum.”'},
 cloud:{a:'Bırak',b:'Sıkı tut',s1:'“Bırakırsam gider.”',s2:'“Ne güzel uçuyor.”',s3:'“Hem gitti hem de kolum yoruldu.”'},
 mercan:{a:'Bir taş al',b:'Taşlarını öv',s1:'“Hepsi bir gün lazım olur. Ama çok ağırlar.”',s2:'“Oh, hafifledim.”',s3:'“Değil mi? Daha da toplayacağım.”',w:150},
 bowl:{a:'Elini ver',b:'Gerek yok',s1:'“Elin boş mu? Ben tutarım.”',s2:'“Elin sıcakmış.”',s3:'“Peki. Ben yine buradayım.”'},
 shy:{a:'Çağır',b:'Sen bilirsin',s1:'“Ben dans etmeyi bilmiyorum.”',s2:'“Yine de geleyim.”',s3:'“Peki. Ben buradan izlerim.”'},
-mask:{a:'Gülümse',b:'Maskeyi beğen',s1:'“Onlara benzersem beni severler.”',s2:'“Böyle de sevdiler.”',s3:'“O zaman hiç çıkarmam.”'},
+mask:{a:'Maskesini çıkart ve gülümse',b:'Maskeyi beğen',s1:'“Onlara benzersem beni severler.”',s2:'“Böyle de sevdiler.”',s3:'“O zaman hiç çıkarmam.”'},
 moon:{a:'Durdur',b:'Birlikte süpür',s1:'“Yanlış adımlarımı siliyorum.”',s2:'“Burada çiçek açmış.”',s3:'“Bak, hiç geçmemişsin gibi.”'},
 clock2:{a:'Selam ver',b:'Saati sor',s1:'“Artık hiç acelem yok.”',s2:'“Selam. Seni hatırlıyorum.”',s3:'“Saat şimdi. Hep şimdi.”'},
 tek:{a:'Haritayı aç',b:'Haritasız git',s1:'“Senin haritanı çizdim.”',s2:'',s3:'“Kaybolmak da bir yoldur.”'}};
 const npMk=(...l)=>l.map(([id,x])=>({id,x,g:0,d:0,e:0,h:0}));
 const npNear=s=>s.np.find(n=>!n.d&&Math.abs(n.x-P.x)<(NP[n.id].w||120));
-function npUp(s,dt){for(const n of s.np){const D=Math.abs(n.x-P.x),K=NP[n.id];if(!n.g&&D<(K.w||120)-12){n.g=1;P.target=null;n.dir=P.x<n.x?-1:1;say(K.s1,4);Snd.pluck(Snd.N[(n.x|0)%5]/2,.16)}if(n.g&&!n.d&&D<(K.w||120)+10&&inp.hold>0){n.h+=dt;P.arm=ease(P.arm,1,4,dt);if(n.h>1){n.d=1;mem.g[n.id]=1;YP.ekle(n.id,'a',n.x,P.y-90);P.pop=1;say(K.s2,3.6);Snd.pluck(Snd.N[1],.16);Snd.pluck(Snd.N[3],.14,.2,.22);Snd.flute(Snd.N[4],.06,2.6,.45);if(s.onNp)s.onNp(n)}}else n.h=0;if(n.d&&(!n.pass||n.id=='cloud'))n.e=Math.min(1,n.e+dt*.4);else if(!inp.hold&&!s.keepArm)P.arm=ease(P.arm,0,3,dt)}}
-const npPass=(s,n)=>{n.d=1;n.pass=1;mem.g[n.id]=0;YP.ekle(n.id,'b',n.x,P.y-90);say(NP[n.id].s3,3.8);if(n.id=='clock')after(.4,()=>{P.target=P.x+200});if(n.id=='lamp'){fade=.9;fadeTo=0;fadeK=.45}if(n.id=='key')[0,3,1,4].forEach((k,i)=>Snd.pluck(Snd.N[k],.13,.3,.3+i*.16));Snd.pluck(Snd.N[0]/2,.14);if(s.onPass)s.onPass(n)};
-const npGuide=s=>{const n=npNear(s);return n&&n.g?{a:NP[n.id].a,k:n.id,hot:1,f:NP[n.id].h,...(NP[n.id].b?{b:NP[n.id].b,bf:()=>npPass(s,n)}:{})}:null};
+function npUp(s,dt){for(const n of s.np){const D=Math.abs(n.x-P.x),K=NP[n.id];if(!n.g&&D<(K.w||120)-12){n.g=1;P.target=null;n.dir=P.x<n.x?-1:1;say(K.s1,4);Snd.pluck(Snd.N[(n.x|0)%5]/2,.16)}if(n.g&&!n.d&&D<(K.w||120)+10&&inp.hold>0){n.h+=dt;P.arm=ease(P.arm,1,4,dt);if(n.h>1){n.d=1;mem.g[n.id]=1;YP.ekle(n.id,'a',n.x,P.y-90);P.pop=1;say(K.s2,3.6);Snd.pluck(Snd.N[1],.16);Snd.pluck(Snd.N[3],.14,.2,.22);Snd.flute(Snd.N[4],.06,2.6,.45);if(s.onNp)s.onNp(n)}}else n.h=0;if(n.d&&(!n.pass||n.id=='cloud'))n.e=Math.min(n.id=='key'?.25:1,n.e+dt*.4);else if(!inp.hold&&!s.keepArm)P.arm=ease(P.arm,0,3,dt)}}
+const npPass=(s,n)=>{if(n.id=='key'){n.den=1;say(NP.key.s3,3.8);[0,3,1,4].forEach((k,i)=>Snd.pluck(Snd.N[k],.13,.3,i*.16));return}n.d=1;n.pass=1;mem.g[n.id]=0;YP.ekle(n.id,'b',n.x,P.y-90);say(NP[n.id].s3,3.8);if(n.id=='clock')after(.4,()=>{P.target=P.x+200});if(n.id=='lamp'){fade=.9;fadeTo=0;fadeK=.45}Snd.pluck(Snd.N[0]/2,.14);if(s.onPass)s.onPass(n)};
+const npGuide=s=>{const n=npNear(s);return n&&n.g?{a:NP[n.id].a,k:n.id+(n.den||''),hot:1,f:NP[n.id].h,...(NP[n.id].b&&!n.den?{b:NP[n.id].b,bf:()=>npPass(s,n)}:{})}:null};
 // bir karakteri çiz: e=0 dertli, e=1 rahatlamış
 function np(id,x,y,e,o={}){const z=o.s||1,al=o.a==null?1:o.a;if(al<=.01)return;e=ss(0,1,e);cx.save();cx.globalAlpha*=al;cx.translate(x,y);cx.scale(z,z);if(!o.ns)golge(0,0,46,.2);const b=(B-.5)*2,sy=1+b*.012;
  if(id=='clock'||id=='clock2'){const w=1-e,ph=T*11,sw=Math.sin(ph)*w,X=Math.sin(T*1.5)*44*w,f=Math.cos(T*1.5)>0?1:-1;cx.translate(X,0);line([-10,-36,-10+sw*8,-18,-11+sw*17,-3],11,NV);line([10,-36,10-sw*8,-18,11-sw*17,-3],11,NV);cx.translate(0,-Math.abs(Math.cos(ph))*4*w);im('n_clock',0,0,1,{r:.06*w*f});const t1=id=='clock2'?.5:T*lerp(9,.12,e),t2=id=='clock2'?-1.1:T*lerp(1.6,.02,e);line([0,-134,Math.cos(t2)*13,-134+Math.sin(t2)*13],4.5,NV);line([0,-134,Math.cos(t1)*21,-134+Math.sin(t1)*21],3,CU)}
@@ -119,7 +119,7 @@ function np(id,x,y,e,o={}){const z=o.s||1,al=o.a==null?1:o.a;if(al<=.01)return;e
  else if(id=='mask'){im('n_mask',0,0,1,{sy});const m=ease(0,1,e*3,1);im('n_mask2',lerp(0,42,e),lerp(-118,-46,e),1,{r:e*1.1});line([lerp(16,20,e),-74,lerp(26,34,e),lerp(-72,-58,e),lerp(4,40,e),lerp(-66,-36,e)],9,'#D3AECB')}
  else if(id=='moon'){im('n_moon',0,0,1,{sy});const s2=Math.sin(T*3.4)*(1-e);im('n_broom',lerp(44+s2*16,66,e),lerp(-30,-6,e),.92,{r:lerp(-s2*.35,1.45,e)});if(!e)for(let i=0;i<4;i++)dot(60+s2*22+i*9,-4-((T*30+i*9)%16),2.6,'#ffffffc0');for(let i=0;i<4;i++){const v=ss(i*.18,i*.18+.4,e),X=-44-i*34;if(v>0){line([X,3,X+2,-13*v,X,-26*v],3,JD);im(i%2?'fwhite':'fpink',X+Math.sin(T+i)*2,-26*v,1.05*v)}}}
  cx.restore()}
-const npDraw=(s,gy,o)=>{for(const n of s.np)if(n.id!='mercan'&&n.x>camX-520&&n.x<camX+VW+200)np(NP[n.id].im||n.id,n.x,gy(n.x)+2,n.e,o)};
+const npDraw=(s,gy,o)=>{for(const n of s.np)if(n.id!='mercan'&&n.x>camX-520&&n.x<camX+VW+200)np(NP[n.id].im||n.id,n.x,gy(n.x)+2-(n.yr?Math.abs(Math.sin(T*8))*6:0),n.e,o)};
 let twoF=null;const twoOff=()=>{twoF=null;$('two').classList.remove('s')};
 function two(a,b,f){$('ta').textContent=a;$('tb').textContent=b;twoF=f;$('two').classList.add('s')}
 const tw=i=>{Snd.init();const f=twoF;if(!f)return;twoOff();Snd.pluck(Snd.N[i?3:1],.16);f(i)};$('ta').onclick=()=>tw(0);$('tb').onclick=()=>tw(1);

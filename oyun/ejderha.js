@@ -52,17 +52,16 @@ function yerCiz(id,X,s,v){// bir durağın işaretleri, y=0 zemin
  else if(id=='cizgi'){cx.strokeStyle=mix(JD,NV,.3);cx.lineWidth=9;cx.lineCap='round';cx.beginPath();for(let i=0;i<=20;i++)cx.lineTo(-90+i*9,-20-Math.sin(i*.5+T*.4)*22);cx.stroke()}
  cx.restore()}
 // uzaklaşma: önce ayağının altı, sonra geçtiğin yerler geriye doğru, en son hepsi birden
-CH[8]={noTitle:1,fadeC:'#FBFDFC',guide(){return this.e>5&&this.e<22&&inp.hold<=0&&inp.idle>5&&mem.done?{f:'Basılı tut, hızlansın.'}:{}},
+CH[8]={noTitle:1,fadeC:'#FBFDFC',guide(){return{}},
 init(){Object.assign(this,{e:0,eye:0,sat:0,shown:{},bitti:0,fig:0},this.set);P.lock=1;P.vis=1;snd.music=false;camX=0;Snd.flute(196,.12,5);after(2.4,()=>Snd.song(6,.8))},
 up8(dt){const s=this;const hiz=inp.hold>.3&&s.e<19?2.6:1;s.e+=dt*hiz;const e=s.e;snd.breath=1.7;snd.stat=0;
  const Zf=Math.min(VW/2.86,VH/2.95),T0=s.t0,u=ss(3,13.6,e),c=ss(13,19,e);s.c=c;s.t=lerp(T0,.055,u);const z1=e<3?lerp(RW,2350,ss(0,3,e)):lerp(2350,VW<800?1250:1050,ss(3,6.5,e));s.z=Math.exp(lerp(Math.log(z1),Math.log(Zf),c));
  const a=ra(s.t),r=1+rh(s.t)+VH*.16/s.z;s.x=lerp(Math.cos(a)*r,0,c);s.y=lerp(Math.sin(a)*r,0,c);s.rot=lerp(a+Math.PI/2,0,c);if(s.rot0==null)s.rot0=s.rot;
- for(const p of s.yer)if(!s.shown[p.t]&&s.t<p.t+.045&&e>3){s.shown[p.t]=1;if(p.n){say(p.n,1.5);Snd.pluck(Snd.N[(p.t*7|0)%6],.15)}}
+ for(const p of s.yer)if(!s.shown[p.t]&&s.t<p.t+.045&&e>3){s.shown[p.t]=1;if(p.n){Snd.pluck(Snd.N[(p.t*7|0)%6],.15)}}
  s.eye=ss(20.5,22.2,e)*(s.goz==null?1:s.goz);
- if(e>15&&!s.pul){s.pul=1;$('mid').classList.add('yol');mid('Her adım bir pul olmuş.',4.6)}
- if(e>19.5&&!s.m1){s.m1=1;say('');Snd.bell(196,.14);if(s.satir)after(3.1,()=>{$('mid').classList.add('yol');mid(s.satir,5.6)})}
- if(e>30.2&&!s.m2){s.m2=1;if(s.satir2)mid(s.satir2,4.6);Snd.flute(293.7,.08,4)}
- s.fig=ss(27,29,e);if(e>36&&!s.bitti){s.bitti=1;mid('');bitir(s.son)}},
+ if(e>19.5&&!s.m1){s.m1=1;Snd.bell(196,.14)}
+ if(e>27&&!s.m2){s.m2=1;Snd.flute(293.7,.08,4)}
+ s.fig=ss(24,26,e);if(e>32.5&&!s.bitti){s.bitti=1;kaydet(s.son,s.satir);fadeTo=1;fadeK=.7;after(1.6,()=>go(10))}},
 draw(){const s=this,T0=s.t0,e=s.e,c=s.c||0,z=s.z||RW,g=ss(2,9,e);let pc=s.yer[s.yer.length-1].c,best=9;for(const p of s.yer){const d=Math.abs(p.t-s.t);if(d<best){best=d;pc=p.c}}s.pc=s.pc?mix(s.pc,pc,.04):pc;
  sky(mix(mix('#FBF6E6',s.pc,.5),'#FBF3DC',c),mix(mix(FOG,s.pc,.35),mix(AQ,FOG,.35),c));const X=camX+VW/2,Y=camY+VH/2;glow(X,Y,Math.max(VW,VH)*.6,'#FBE3A8',.55*c);kuslar(.12);
  cx.save();cx.translate(X,Y);cx.rotate(-s.rot);cx.scale(z,z);cx.translate(-s.x,-s.y);
@@ -70,7 +69,7 @@ draw(){const s=this,T0=s.t0,e=s.e,c=s.c||0,z=s.z||RW,g=ss(2,9,e);let pc=s.yer[s.
  for(const p of s.yer){const a=ra(p.t);glow(Math.cos(a)*1.12,Math.sin(a)*1.12,.62,p.c,.62*ss(1,5,e))}
  if(c>.2)for(const p of s.yer){const a=ra(p.t);glow(Math.cos(a)*.9,Math.sin(a)*.9,.4,p.c,.3*c)}
  // sivri dikenler ve gövde
- halkaCiz({eye:s.eye,ha:1,yut:ss(24,29,e),lx:Math.sin(T*.4)*.5,ly:.3});
+ halkaCiz({eye:s.eye,ha:1,yut:ss(22,27,e),lx:Math.sin(T*.4)*.5,ly:.3});
  // yakınken pullar keskin kalsın
  const near=ss(620,1500,z);if(near>0){const da=(VW/z)*.75,ac=ra(s.t);cx.save();cx.globalAlpha*=near;const p=()=>{cx.beginPath();for(let i=0;i<=60;i++){const a=ac-da+i/60*da*2,t=cl((a-A0)/ASP);cx.lineTo(Math.cos(a)*(1+rh(t)),Math.sin(a)*(1+rh(t)))}for(let i=60;i>=0;i--){const a=ac-da+i/60*da*2,t=cl((a-A0)/ASP);cx.lineTo(Math.cos(a)*(1-rh(t)),Math.sin(a)*(1-rh(t)))}cx.closePath()};p();cx.fillStyle=mix(mix(AQ,JD,.24),'#46AA82',ss(.6,5,e));cx.fill();cx.clip();cx.lineWidth=2/RW*1.4;const st=52/RW;for(let a=Math.floor((ac-da)/st)*st,j=0;a<ac+da;a+=st,j++){const k=Math.round(a/st),t=cl((a-A0)/ASP),R=1+rh(t);for(let q=0;q<12;q++){const rr=R-(20+q*34+(k&1)*17)/RW;if(rr<R-rh(t)*2)break;cx.strokeStyle=`rgba(225,250,236,${.6-q*.03})`;cx.beginPath();cx.arc(Math.cos(a)*rr,Math.sin(a)*rr,st*.5,a+Math.PI*.55,a+Math.PI*1.45);cx.stroke()}}
   cx.strokeStyle='rgba(255,255,255,.6)';cx.lineWidth=5/RW;cx.beginPath();for(let i=0;i<=60;i++){const a=ac-da+i/60*da*2,t=cl((a-A0)/ASP);cx.lineTo(Math.cos(a)*(1+rh(t)),Math.sin(a)*(1+rh(t)))}cx.stroke();cx.restore()}
@@ -80,21 +79,19 @@ draw(){const s=this,T0=s.t0,e=s.e,c=s.c||0,z=s.z||RW,g=ss(2,9,e);let pc=s.yer[s.
  const L=ss(16.5,21.5,e);if(L>0)for(let i=0;i<110;i++){const u=i/110;if(u>L)break;const t=.012+u*(T0-.02),a=ra(t),r=1+rh(t)*(.62+(i%2)*.16);const x=Math.cos(a)*r,y=Math.sin(a)*r,h=Math.max(0,1-Math.abs(L-u)*9)*(L<1?1:0);if(h>0)glow(x,y,.05,SUN,h);dot(x,y,.0062+.005*h,'#FFF3CF')}
  // sen, başa yakın; kuyrukta yeniden uyanan biri
  at(T0,()=>filiz({x:0,y:0,dir:1,yap:1,leaf:1,v:0,wave:ss(24,25,e)*(1-ss(28,29,e))},{ns:1}));sonFx(s,at,e,z);
- if(s.fig>0){const a=ra(.02);glow(Math.cos(a)*1.05,Math.sin(a)*1.05,.2,SUN,.8*s.fig);at(.02,()=>filiz({x:0,y:0,dir:1,leaf:1,v:0,lie:1-ss(30,33,e),stone:1},{a:s.fig,ns:1}))}
- // durak adları halkanın içinde
- if(c>.6)for(const p of s.yer)if(p.n){const a=ra(p.t);cx.save();cx.globalAlpha*=ss(.7,1,c)*.9;cx.translate(Math.cos(a)*.755,Math.sin(a)*.755);cx.scale(1/(VW<800?205:300),1/(VW<800?205:300));cx.font=`italic ${VW<800?19:20}px Ov,sans-serif`;cx.textAlign='center';cx.fillStyle=NV;cx.fillText(p.n,0,5);cx.restore()}
+ if(s.fig>0){const a=ra(.02);glow(Math.cos(a)*1.05,Math.sin(a)*1.05,.2,SUN,.8*s.fig);at(.02,()=>filiz({x:0,y:0,dir:1,leaf:1,v:0,lie:1-ss(27,30,e),stone:1},{a:s.fig,ns:1}))}
  cx.restore();
  for(let i=0;i<10;i++)glow(X+Math.cos(i*2.4+T*.03)*VW*.5,Y+Math.sin(i*2.4)*VH*.5,260,'#ffffff',.5*(1-c)*(1-g*.55));toz(14)}};
-function halka(set){CH[8].set={satir2:'',goz:1,rot0:null,m1:0,m2:0,pul:0,pc:null,t0:.955,...set};CH[8].set.yer=YER[set.game];go(8);C.fin=0;fade=1;fadeK=.45}
+function halka(set){CH[8].set={goz:1,rot0:null,m1:0,m2:0,pc:null,t0:.955,...set};CH[8].set.yer=YER[set.game];go(8);C.fin=0;fade=1;fadeK=.45}
 // ---- sonlar: Uyan / Kal, sonra yaprakların rengi, sonra taşın kimde kaldığı
 const SONLAR=['Işık','Ağaç','Kelebek','Ateş','Orman','Sonbahar','Ev','Nöbet'];
-function sonSec(kal){const l=YP.list().map(e=>e[1]),a=l.filter(k=>k=='a').length,b=l.length-a,ani=tasTur()=='isik',ver=mem.g.ver!==0;let s;
+function sonSec(kal){const l=YP.list().filter(e=>e[0]!='mercan2').map(e=>e[1]),a=l.filter(k=>k=='a').length,b=l.length-a,ani=tasTur()=='isik',ver=mem.g.ver!==0;let s;
  if(kal)s=mem.g.cikar!==0?['Ev','Burada kaldın.\nYol sana ev oldu.']:['Nöbet','Burada kaldın.\nYeni geleni sen bekleyeceksin.'];
- else if(l.length>7&&!b)s=['Orman','Herkese iyi geldin.\nYol ormana döndü.'];
- else if(l.length>7&&!a)s=['Sonbahar','Herkesi olduğu gibi bıraktın.\nYol sonbahara döndü.'];
+ else if(l.length>5&&!b)s=['Orman','Herkese iyi geldin.\nYol ormana döndü.'];
+ else if(l.length>5&&!a)s=['Sonbahar','Herkesi olduğu gibi bıraktın.\nYol sonbahara döndü.'];
  else if(ver)s=ani?['Işık','Anını paylaştın.\nHerkese ışık oldu.']:['Kelebek','Korkunu elinden bıraktın.\nKanatlandı.'];
  else s=ani?['Ağaç','Anını sakladın.\nKök saldı, ağaç oldu.']:['Ateş','Korkunu sakladın.\nİçinde ateş oldu.'];
- halka({game:'S',son:s[0],satir:s[1],satir2:'O küçük, baştaki sendin.\nOna yol açan da sendin.'})}
+ halka({game:'S',son:s[0],satir:s[1]})}
 function sonFx(s,at,e,z){const u=ss(17,23,e),ad=s.son;if(u<=0)return;
  if(ad=='Işık')for(let i=0;i<26;i++){const t=.03+i*.036,a=ra(t),r=1.13+.05*Math.sin(T+i*2);glow(Math.cos(a)*r,Math.sin(a)*r,.11*u,'#FFE9A8',.95);dot(Math.cos(a)*r,Math.sin(a)*r,.012*u,'#fff')}
  else if(ad=='Ağaç')at(.79,()=>{cx.scale(u,u);im('tree',0,8,3.6,{r:Math.sin(T*.6)*.02});for(let i=0;i<7;i++)im(i%2?'fpink':'fwhite',Math.sin(i*2.4)*90,-190-Math.cos(i*1.7)*130,1.2*u)});
@@ -104,9 +101,11 @@ function sonFx(s,at,e,z){const u=ss(17,23,e),ad=s.son;if(u<=0)return;
  else if(ad=='Sonbahar'){glow(0,0,1.45,'#F6C95A',.42*u);for(let i=0;i<40;i++){const q=(T*.07+i*.618)%1,x=((i*.377)%1-.5)*3;cx.save();cx.translate(x+Math.sin(T+i)*.05,-1.4+q*2.8);cx.scale(1/480,1/480);im('yapB',0,0,u,{r:T*.7+i});cx.restore()}}
  else if(ad=='Ev'){for(let i=0;i<7;i++)at(.1+i*.125,()=>{im('n_lamp',44,0,.6*u);glow(44,-74,80,'#FFE9A8',.9*u)});glow(0,0,.8,'#FFE3B0',.55*u)}
  else if(ad=='Nöbet')at(.955,()=>{cx.save();cx.globalAlpha=u;im('cloak',0,2,1.12);cx.restore();glow(0,-70,150,'#ffffff',.6*u)})}
-const AD_K={clock:'Saat',lamp:'Fener',seed:'Tohum',key:'Anahtar',cloud:'Bulut',mercan:'Mercan',bowl:'Kâse',shy:'Utangaç',mask:'Maskeli'};
-function sonYazi(ad,n){const l=YP.list(),a=l.filter(e=>e[1]=='a').length,b=l.length-a,bos=Object.keys(AD_K).filter(k=>mem.yl[k]!='a').map(k=>AD_K[k]);
- $('son').innerHTML=(a?`<p class="yp"><i></i>${a} yeşil yaprak: ${a} kez birine iyi geldin.</p>`:'')+(b?`<p class="yp"><i class="b"></i>${b} sarı yaprak: ${b} kez birini olduğu gibi bıraktın.</p>`:'')+`<p>${bos.length?`Dansta yeri boş kalanlar: ${bos.join(', ')}.<br>Bir daha yürürsen belki gelirler.`:'Dansta herkes vardı.'}</p><p>Vardığın son: <b>${ad}</b>. ${SONLAR.length} sondan ${n} tanesini gördün.</p>`}
-function bitir(ad){const f=mem.s.S=mem.s.S||{};f[ad]=1;mem.done=(mem.done||0)+1;mem.ch=0;save();const n=Object.keys(f).filter(k=>SONLAR.includes(k)).length;$('mid').classList.remove('yol');fadeTo=1;fadeK=.6;
- after(2,()=>{const l=$('list');l.innerHTML='';NAMES.forEach((n,i)=>{const d=document.createElement('div');d.innerHTML=`<b>${n[0]}</b><span>${n.slice(1)}</span>`;d.style.opacity=0;d.style.transition='opacity 1s';l.append(d);after(.3+i*.7,()=>{d.style.opacity=1;Snd.pluck(Snd.N[i],.16)})});sonYazi(ad,n);$('end').classList.add('s');after(7.5,()=>{$('end').classList.add('r');Snd.bell(196,.12)})})}
+const AD_K={clock:'Saat',lamp:'Fener',cloud:'Bulut',mercan:'Mercan',bowl:'Kâse',shy:'Utangaç',mask:'Maskeli'};
+let SON={ad:'',satir:''};
+function kaydet(ad,satir){SON={ad,satir};const f=mem.s.S=mem.s.S||{};f[ad]=1;mem.done=(mem.done||0)+1;mem.ch=0;save()}
+function sonYazi(ad,n){const kd=mem.yl.mercan2,l=YP.list().filter(e=>e[0]!='mercan2'),a=l.filter(e=>e[1]=='a').length,b=l.length-a,bos=Object.keys(AD_K).filter(k=>mem.yl[k]!='a').map(k=>AD_K[k]);
+ $('son').innerHTML=(a?`<p class="yp"><i></i>${a} yeşil yaprak: ${a} kez birine iyi geldin.</p>`:'')+(b?`<p class="yp"><i class="b"></i>${b} sarı yaprak: ${b} kez birini olduğu gibi bıraktın.</p>`:'')+(kd?`<p class="yp"><i class="b"></i>1 sarı yaprak: Mercan'ın yükünü alırken kendini düşünmedin.</p>`:'')+`<p>${bos.length?`Dansta yeri boş kalanlar: ${bos.join(', ')}.<br>Bir daha yürürsen belki gelirler.`:'Dansta herkes vardı.'}</p><p>Vardığın son: <b>${ad}</b>. ${SON.satir.replace('\n',' ')}<br>${SONLAR.length} sondan ${n} tanesini gördün.</p>`}
+function bitir(){const f=mem.s.S||{},ad=SON.ad,n=Object.keys(f).filter(k=>SONLAR.includes(k)).length;fadeTo=1;fadeK=.6;
+ after(2,()=>{document.body.classList.remove('film');const l=$('list');l.innerHTML='';NAMES.forEach((n,i)=>{const d=document.createElement('div');d.innerHTML=`<b>${n[0]}</b><span>${n.slice(1)}</span>`;d.style.opacity=0;d.style.transition='opacity 1s';l.append(d);after(.3+i*.7,()=>{d.style.opacity=1;Snd.pluck(Snd.N[i],.16)})});sonYazi(ad,n);$('end').classList.add('s');after(7.5,()=>{$('end').classList.add('r');Snd.bell(196,.12)})})}
 $('kr').onclick=()=>go(7);
