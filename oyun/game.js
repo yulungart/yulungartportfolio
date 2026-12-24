@@ -66,10 +66,11 @@ function filiz(p,o={}){const s=(o.s||1.12),x=p.x,y=p.y,w=Math.min(1,Math.abs(p.v
  if(!(p.cloak>.5)){const Y=p.yap;if(Y)yapraklar();im('leaf'+(Y?1:cl(p.leaf||1,1,6)),0,-84,1+(p.gs||0)+Math.sin(cl(p.pop||0)*Math.PI)*.28,{r:Math.sin(T*1.3)*.035-(p.v||0)*p.dir*.0006,a:p.cloak>.5?0:1})}
  if(!(p.cloak>.5))im('fbody',0,0,1,{sy:1+b*.008});
  if(p.cloak>.02)im('cloak',0,2,1,{a:p.cloak});
- else{const a=p.arm||0,W2=p.wave||0;if(p.stone){line([-12,-72,-8,-52,lerp(10,20,a),lerp(-50,-64,a)],8.5,BODY)}else line([-13,-72,-20,-58+sw*2,-18-sw*9,-42],8.5,BODY);
-  if(p.stone){const X=lerp(16,30,a),Y=lerp(-50,-66,a);tasCiz(p.stone==2?tasTur():0,X,Y)}
+ else{const a=p.arm||0,W2=p.wave||0;if(p.ip){line([-13,-72,-24,-62,-31,-50],8.5,BODY);yumak(-33,-46,11)}else if(p.stone){line([-12,-72,-8,-52,lerp(10,20,a),lerp(-50,-64,a)],8.5,BODY)}else line([-13,-72,-20,-58+sw*2,-18-sw*9,-42],8.5,BODY);
+  if(p.stone){const X=lerp(16,30,a),Y=lerp(-50,-66,a);tasCiz(p.stone==2?tasTur():0,X,Y);if(p.tas2)im('stone1',X+5,Y-19,.85)}
   if(W2>.02)line([13,-73,lerp(22,30,W2),lerp(-58,-90,W2),lerp(18,34,W2)+Math.sin(T*5)*3*W2,lerp(-46,-116,W2)],8.5,BODY);else if(p.stone)line([13,-72,24,-60,lerp(20,28,a),lerp(-46,-58,a)],8.5,BODY);else line([13,-72,20,-58-sw*2,lerp(18+sw*9,34,a),lerp(-42,-66,a)],8.5,BODY)}
  cx.restore()}
+const yumak=(x,y,r)=>{dot(x,y,r,'#D9705C');cx.strokeStyle='#F2B3A2';cx.lineWidth=r*.14;for(let i=0;i<3;i++){cx.beginPath();cx.ellipse(x,y,r*.93,r*(.33+i*.2),i*.9,0,TAU);cx.stroke()}};
 function radioM(x,y,dir,v,ph,o={}){const w=Math.min(1,Math.abs(v)/80),sw=Math.sin(ph)*w;cx.save();cx.globalAlpha*=o.a==null?1:o.a;golge(x,y,48,.22);cx.translate(x,y);cx.scale(.98*dir,.98);line([-11,-40,-12+sw*8,-20,-13+sw*16,-3],12,NV);line([11,-40,12-sw*8,-20,13-sw*16,-3],12,NV);cx.translate(0,-Math.abs(Math.cos(ph))*w*3);im('radio',0,0,1,{r:(o.r||0)});if(o.n){cx.save();cx.scale(dir,1);cx.fillStyle=NV;cx.font='15px Ov,sans-serif';cx.textAlign='center';cx.fillText(o.n,dir*25,-153);cx.restore()}cx.restore()}
 const ringP=(x,y,k)=>{if(k<=.02)return;for(let i=0;i<3;i++){const u=((T*.32+i/3)%1);cx.strokeStyle=`rgba(255,255,255,${(1-u)*.75*k})`;cx.lineWidth=2.4;cx.beginPath();cx.arc(x,y,26+u*78,0,TAU);cx.stroke()}};
 function moveP(dt,gy){let want=0;if(inp.hold>0)P.target=null;if(inp.key){want=inp.key;P.target=null}else if(P.target!=null){const d=P.target-P.x;if(Math.abs(d)<7)P.target=null;else want=Math.sign(d)*Math.min(1,Math.abs(d)/36+.25)}if(P.lock||inp.hold>0)want=0;P.v=ease(P.v,want*P.sp,7,dt);if(Math.abs(P.v)<2&&!want)P.v=0;P.x+=P.v*dt;if(P.x<P.min){P.x=P.min;P.v=0;P.target=null}if(P.x>P.max){P.x=P.max;P.v=0;P.target=null}if(want)P.dir=Math.sign(want);P.ph+=Math.abs(P.v)*dt*.062;if(gy)P.y=gy(P.x);P.pop=Math.max(0,P.pop-dt*.8)}
@@ -86,24 +87,24 @@ let last=0,paused=false;function loop(t){requestAnimationFrame(loop);const dt=Ma
 const CH=[],AD=i=>NAMES[i]||'';const NAMES=['Sis','Eşik','Nehir','Dans','İz','Nefes'];
 function go(i){ch=i;V.on=0;V.seen={};V.hap=0;BR=1;YP.u=null;YP.p=-9;document.body.classList.remove('film','baslik');$('yap').classList.toggle('s',i>=0&&i<6||i==12||i==13);YP.sayac();txt.mid=txt.say=1e9;P.gone=0;P.gs=0;Snd.hush(0);q=[];chunks={};tiles={};hint('');say('');mid('');$('say').classList.remove('l');twoOff();$('end').classList.remove('s','r');$('cont').classList.remove('s');
  Object.assign(P,{v:0,dir:1,target:null,lock:0,sit:0,lie:0,vis:1,arm:0,wave:0,cloak:0,min:40,max:1e9,sp:155,yap:1,leaf:1});inp.hold=0;inp.down=false;inp.idle=0;snd={breath:.5,water:0,stat:0,music:true};
- C=CH[i<0?6:i];if(i>6)P.stone=0;if(i==0)P.stone=1;C.age=0;inp.latch=0;document.body.classList.toggle('gece',!!C.gece);if(i>=0&&i<6){if(i==0){mem.g={};mem.yl={};mem.tas={};YP.sayac()}mem.ch=i;mem.open=Math.max(mem.open,i);save()}C.init();fade=1;fadeTo=0;fadeK=.55;if(i>=0&&!C.noTitle)mid(AD(i),3.2)}
+ P.tas2=P.ip=0;C=CH[i<0?6:i];if(i>6)P.stone=0;if(i==0)P.stone=1;C.age=0;inp.latch=0;document.body.classList.toggle('gece',!!C.gece);if(i>=0&&i<6){if(i==0){mem.g={};mem.yl={};mem.tas={};YP.sayac()}mem.ch=i;mem.open=Math.max(mem.open,i);save()}C.init();fade=1;fadeTo=0;fadeK=.55;if(i>=0&&!C.noTitle)mid(AD(i),3.2)}
 // ---- yol karakterleri: her biri bölümün mesajını taşır
 const NP={
 clock:{a:'Yavaşlat',b:'Yanında koş',s1:'“Geç kaldım, geç kaldım!”',s2:'“Durmak ne güzelmiş.”',s3:'“Koştuk, koştuk. Nereye vardık?”'},
-lamp:{a:'Kıs',b:'Parlat',s1:'“Parladıkça daha az görüyorum.”',s2:'“Şimdi görüyorum.”',s3:'“Her yer bembeyaz oldu!”'},
+lamp:{a:'Kıs',b:'Parlat',s1:'“O kadar parlıyorum ki kimse yüzümü göremiyor.”',s2:'“Az ışık da yetiyormuş. Şimdi seni görüyorum.”',s3:'“Her yer bembeyaz oldu!”'},
 seed:{a:'İpi al',b:'İpsiz git',s1:'“Kapının ardında küçük biri kayboldu.”',s2:'“İp sana yolu gösterir.”',s3:'“Işıklara dikkat et.”'},
-key:{a:'Birlikte yürü',b:'Bir anahtar dene',s1:'“Hiçbir anahtar açmıyor.”',s2:'“Beraber bekleriz.”',s3:'“O da açmadı. Ama sesi güzelmiş.”'},
-cloud:{a:'Bırak',b:'Sıkı tut',s1:'“Bırakırsam gider.”',s2:'“Ne güzel uçuyor.”',s3:'“Gitmedi. Ama kolum yoruldu.”'},
-mercan:{a:'Elini uzat',b:'Bir taş iste',s1:'“Hepsi bir gün lazım olur.”',s2:'“Elini tutamam, ellerim dolu.”',s3:'“Peki, bir tane. Oh, hafifledim.”',w:150},
-bowl:{a:'Elini ver',b:'Su iste',s1:'“Elin boş mu? Ben tutarım.”',s2:'“Elin sıcakmış.”',s3:'“İç. Paylaşınca azalmıyor.”'},
-shy:{a:'Çağır',b:'Yanına otur',s1:'“Ben dans etmeyi bilmiyorum.”',s2:'“Yine de geleyim.”',s3:'“Kimse yanıma oturmamıştı.”'},
+key:{a:'Birlikte yürü',b:'Bir anahtar dene',s1:'“Hiçbir anahtar açmıyor.”',s2:'“Beraber bekleriz.”',s3:'“O da açmadı. Yoruldum.”'},
+cloud:{a:'Bırak',b:'Sıkı tut',s1:'“Bırakırsam gider.”',s2:'“Ne güzel uçuyor.”',s3:'“Hem gitti hem de kolum yoruldu.”'},
+mercan:{a:'Bir taş al',b:'Taşlarını öv',s1:'“Hepsi bir gün lazım olur. Ama çok ağırlar.”',s2:'“Oh, hafifledim.”',s3:'“Değil mi? Daha da toplayacağım.”',w:150},
+bowl:{a:'Elini ver',b:'Gerek yok',s1:'“Elin boş mu? Ben tutarım.”',s2:'“Elin sıcakmış.”',s3:'“Peki. Ben yine buradayım.”'},
+shy:{a:'Çağır',b:'Sen bilirsin',s1:'“Ben dans etmeyi bilmiyorum.”',s2:'“Yine de geleyim.”',s3:'“Peki. Ben buradan izlerim.”'},
 mask:{a:'Gülümse',b:'Maskeyi beğen',s1:'“Onlara benzersem beni severler.”',s2:'“Böyle de sevdiler.”',s3:'“O zaman hiç çıkarmam.”'},
 moon:{a:'Durdur',b:'Birlikte süpür',s1:'“Yanlış adımlarımı siliyorum.”',s2:'“Burada çiçek açmış.”',s3:'“Bak, hiç geçmemişsin gibi.”'},
 clock2:{a:'Selam ver',b:'Saati sor',s1:'“Artık hiç acelem yok.”',s2:'“Selam. Seni hatırlıyorum.”',s3:'“Saat şimdi. Hep şimdi.”'},
 tek:{a:'Haritayı aç',b:'Haritasız git',s1:'“Senin haritanı çizdim.”',s2:'',s3:'“Kaybolmak da bir yoldur.”'}};
 const npMk=(...l)=>l.map(([id,x])=>({id,x,g:0,d:0,e:0,h:0}));
 const npNear=s=>s.np.find(n=>!n.d&&Math.abs(n.x-P.x)<(NP[n.id].w||120));
-function npUp(s,dt){for(const n of s.np){const D=Math.abs(n.x-P.x),K=NP[n.id];if(!n.g&&D<(K.w||120)-12){n.g=1;P.target=null;n.dir=P.x<n.x?-1:1;say(K.s1,4);Snd.pluck(Snd.N[(n.x|0)%5]/2,.16)}if(n.g&&!n.d&&D<(K.w||120)+10&&inp.hold>0){n.h+=dt;P.arm=ease(P.arm,1,4,dt);if(n.h>1){n.d=1;mem.g[n.id]=1;YP.ekle(n.id,'a',n.x,P.y-90);P.pop=1;say(K.s2,3.6);Snd.pluck(Snd.N[1],.16);Snd.pluck(Snd.N[3],.14,.2,.22);Snd.flute(Snd.N[4],.06,2.6,.45);if(s.onNp)s.onNp(n)}}else n.h=0;if(n.d&&(!n.pass||n.id=='mercan'))n.e=Math.min(1,n.e+dt*.4);else if(!inp.hold&&!s.keepArm)P.arm=ease(P.arm,0,3,dt)}}
+function npUp(s,dt){for(const n of s.np){const D=Math.abs(n.x-P.x),K=NP[n.id];if(!n.g&&D<(K.w||120)-12){n.g=1;P.target=null;n.dir=P.x<n.x?-1:1;say(K.s1,4);Snd.pluck(Snd.N[(n.x|0)%5]/2,.16)}if(n.g&&!n.d&&D<(K.w||120)+10&&inp.hold>0){n.h+=dt;P.arm=ease(P.arm,1,4,dt);if(n.h>1){n.d=1;mem.g[n.id]=1;YP.ekle(n.id,'a',n.x,P.y-90);P.pop=1;say(K.s2,3.6);Snd.pluck(Snd.N[1],.16);Snd.pluck(Snd.N[3],.14,.2,.22);Snd.flute(Snd.N[4],.06,2.6,.45);if(s.onNp)s.onNp(n)}}else n.h=0;if(n.d&&(!n.pass||n.id=='cloud'))n.e=Math.min(1,n.e+dt*.4);else if(!inp.hold&&!s.keepArm)P.arm=ease(P.arm,0,3,dt)}}
 const npPass=(s,n)=>{n.d=1;n.pass=1;mem.g[n.id]=0;YP.ekle(n.id,'b',n.x,P.y-90);say(NP[n.id].s3,3.8);if(n.id=='clock')after(.4,()=>{P.target=P.x+200});if(n.id=='lamp'){fade=.9;fadeTo=0;fadeK=.45}if(n.id=='key')[0,3,1,4].forEach((k,i)=>Snd.pluck(Snd.N[k],.13,.3,.3+i*.16));Snd.pluck(Snd.N[0]/2,.14);if(s.onPass)s.onPass(n)};
 const npGuide=s=>{const n=npNear(s);return n&&n.g?{a:NP[n.id].a,k:n.id,hot:1,f:NP[n.id].h,...(NP[n.id].b?{b:NP[n.id].b,bf:()=>npPass(s,n)}:{})}:null};
 // bir karakteri çiz: e=0 dertli, e=1 rahatlamış
