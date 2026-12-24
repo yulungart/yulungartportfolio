@@ -142,7 +142,7 @@ const AI=[
 const OL=[
  ['Her Kimse podcast','Philosophy, psychology and art; concept, research, audio and branding.','Spotify ↗','https://open.spotify.com/show/6xG0W4FXNTcW8PRqgTN98C'],
  ['Evoke Beyond Visible','Digital artist: seasonal artworks and stickers, print-ready designs, charms and keychains.','Instagram ↗','https://www.instagram.com/evokebeyondvisible'],
- ['"What is Love?"','Co-created social impact project on toxic relationship patterns, with podcast episodes and campaigns.','Instagram ↗','https://www.instagram.com/sevgineydiprojesi']
+ ['Solidarity in Motion','Graphic designer and volunteer in a Hamburg dance community that brings people together through movement.','Instagram ↗','https://www.instagram.com/solidarity.inmotion']
 ];
 
 
