@@ -5,7 +5,7 @@ const rgba = (h, a) => `rgba(${[1, 3, 5].map(i => parseInt(h.substr(i, 2), 16))}
 // genişlik, yükseklik, tutma noktası x, y
 const OLCU = { fpink: [34, 34, 17, 17], fwhite: [34, 34, 17, 17], stone1: [40, 40, 20, 20], ridge: [1260, 520, 610, 170],
   ring2: [960, 960, 480, 480], yapA: [30, 60, 15, 30], yapB: [30, 60, 15, 30], rhead: [900, 800, 330, 400], bighead: [1700, 1100, 850, 550], iris: [540, 540, 270, 270], n_clock: [110, 170, 55, 186] };
-const RES = {}, yukle = Promise.all([...Object.keys(OLCU), 'yesu', 'yesu2', 'iltes', 'iltes2', 'yesu_k', 'yesu2_k', 'yesu_g', 'yesu2_g', 'yesu_g_k', 'yesu2_g_k', 'iltes_k', 'iltes2_k', 'yesu_l', 'yesu_r', 'iltes_l', 'iltes_r'].map(n => new Promise(r => { const i = new Image(); i.onload = () => { RES[n] = i; r(); }; i.onerror = r; i.src = 'img/' + n + '.webp'; })));
+const RES = {}, yukle = Promise.all([...Object.keys(OLCU), 'yesu', 'yesu2', 'iltes', 'iltes2', 'yesu_k', 'yesu2_k', 'iltes_k', 'iltes2_k', 'yesu_l', 'yesu_r', 'iltes_l', 'iltes_r'].map(n => new Promise(r => { const i = new Image(); i.onload = () => { RES[n] = i; r(); }; i.onerror = r; i.src = 'img/' + n + '.webp'; })));
 let cx, T = 0;
 function im(n, x, y, s = 1, o = {}) { const i = RES[n], m = OLCU[n]; if (!i) return; cx.save(); if (o.a != null) cx.globalAlpha *= o.a; cx.translate(x, y); if (o.r) cx.rotate(o.r); cx.scale(s * (o.f || 1), s * (o.sy || 1)); cx.drawImage(i, -m[2], -m[3], m[0], m[1]); cx.restore(); }
 function cizgi(p, w, c) { cx.strokeStyle = c; cx.lineWidth = w; cx.lineCap = cx.lineJoin = 'round'; cx.beginPath(); cx.moveTo(p[0], p[1]); p.length == 6 ? cx.quadraticCurveTo(p[2], p[3], p[4], p[5]) : cx.lineTo(p[2], p[3]); cx.stroke(); }
@@ -28,7 +28,7 @@ function karakter(id, p, o = {}) {
   if (o.isik) parla(0, -42, 48, '#FFE2A0', .6);
   const esn = hava ? cl(-(p.vy || 0) / 4200, -.09, .13) : Math.sin(T * 2.2) * .01 - (p.ezik || 0) * .05; cx.scale((p.dir || 1) * (1 - esn), 1 + esn); cx.rotate(sw * .035 + (o.egik || 0)); cx.translate(0, -hop); cx.scale(BOY, BOY); cx.translate(-q.o[0], -q.o[1]);
   for (const t of ['l', 'r']) { const i = RES[q == TIP.yesu ? 'yesu_' + t : 'iltes_' + t], b = q.b[t], y = t == 'l' ? 1 : -1; cx.save(); cx.translate(b[0], b[1] - (hava ? 16 : Math.max(0, y * Math.cos(p.ph || 0)) * yur * 14)); cx.rotate(hava ? y * .3 : y * sw * .5); cx.drawImage(i, -50, -20); cx.restore(); }
-  const ad = k.tip == 'yesu' && (hava && p.vy < 0 || p.kapida > 0) ? id + '_g' : id, g = RES[o.buyuk ? ad : ad + '_k'], z = o.buyuk ? 1 : 2.5; cx.imageSmoothingQuality = 'high'; cx.drawImage(g, q.k[0], q.k[1], g.width * z, g.height * z);
+  const g = RES[o.buyuk ? id : id + '_k'], z = o.buyuk ? 1 : 2.5; cx.imageSmoothingQuality = 'high'; cx.drawImage(g, q.k[0], q.k[1], g.width * z, g.height * z);
   cx.restore();
 }
 
